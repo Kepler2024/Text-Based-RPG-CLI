@@ -6,4 +6,10 @@ public interface Attackable {
   int getHealth();
 
   void takeDamage(int damage);
+
+  boolean isAlive();
+
+  void attack(Attackable target);
+
+  void die();
 }

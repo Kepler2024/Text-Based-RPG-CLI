@@ -31,4 +31,26 @@ public class Player implements Attackable {
   public int getDamage() {
     return damage;
   }
+
+  @Override
+  public void takeDamage(int damage) {
+    health -= damage;
+  }
+
+  @Override
+  public boolean isAlive() {
+    return health > 0;
+  }
+
+  @Override
+  public void attack(Attackable target) {
+    target.takeDamage(damage);
+  }
+
+  @Override
+  public void die() {
+    if (!isAlive()) {
+      System.out.println("Game Over!");
+    }
+  }
 }
