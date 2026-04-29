@@ -46,3 +46,4 @@ local.properties
 .code-workspace
 .DS_Store
 *.log
+.markdownlint.json
