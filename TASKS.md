@@ -1,5 +1,5 @@
 - [x] TASKS 1.1
-- [ ] TASKS 1.2
+- [x] TASKS 1.2
 - [x] TASKS 1.3
 - [x] TASKS 1.4
 - [x] TASKS 1.5
