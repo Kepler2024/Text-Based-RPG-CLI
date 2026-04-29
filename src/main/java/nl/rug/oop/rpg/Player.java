@@ -18,6 +18,10 @@ public class Player implements Attackable {
     return currentRoom;
   }
 
+  public void setCurrentRoom(Room room) {
+    this.currentRoom = room;
+  }
+
   public int getHealth() {
     return health;
   }

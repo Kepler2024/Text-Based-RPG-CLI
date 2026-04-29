@@ -1,20 +1,20 @@
 package nl.rug.oop.rpg;
 
 public class Door implements Inspectable, Interactable {
-  public String description;
-  public Room destination;
+    public String description;
+    public Room destination;
 
-  @Override
-  public void inspect() {
-    System.out.println(description);
-  }
+    public Door(String description) {
+        this.description = description;
+    }
 
-  @Override
-  public void interact(Player player) {
-    player.currentRoom = destination;
-  }
+    @Override
+    public void inspect() {
+        System.out.println(description);
+    }
 
-  public Door(String description) {
-    this.description = description;
-  }
+    @Override
+    public void interact(Player player) {
+        player.setCurrentRoom(destination);
+    }
 }

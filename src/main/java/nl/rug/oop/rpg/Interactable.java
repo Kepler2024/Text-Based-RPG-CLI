@@ -2,6 +2,6 @@ package nl.rug.oop.rpg;
 
 interface Interactable {
 
-  void interact(Player player);
+    void interact(Player player);
 
 }

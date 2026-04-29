@@ -23,6 +23,7 @@ public class Room implements Inspectable {
         System.out.println("You see:" + description + "The room has " + doors.size() + " doors.");
     }
 
+
     public void addNPC(NPC npc) {
         npcs.add(npc);
     }
