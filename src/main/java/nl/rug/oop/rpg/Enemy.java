@@ -6,4 +6,18 @@ public class Enemy extends NPC implements Attackable {
     super(description, damage, health);
   }
 
+  @Override
+  public void takeDamage(int damage) {
+    health -= damage;
+  }
+
+  @Override
+  public void attack(Attackable target) {
+    target.takeDamage(damage);
+  }
+
+  @Override
+  public boolean isAlive() {
+    return health > 0;
+  }
 }
