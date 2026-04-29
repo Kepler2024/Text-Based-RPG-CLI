@@ -1,6 +1,6 @@
 package nl.rug.oop.rpg;
 
-public class Player {
+public class Player implements Attackable {
   private String name;
   private Room currentRoom;
   private int health;

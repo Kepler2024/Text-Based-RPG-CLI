@@ -1,0 +1,7 @@
+package nl.rug.oop.rpg;
+
+public interface Attackable {
+  int getDamage();
+
+  int getHealth();
+}
