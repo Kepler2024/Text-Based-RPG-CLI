@@ -1,15 +1,15 @@
 package nl.rug.oop.rpg;
 
 public class NPC implements Inspectable, Interactable {
-    private String description;
-    private int damage;
-    private int health;
+
+  private String description;
+  private int damage;
+  private int health;
 
     public NPC(String description, int damage, int health) {
         this.description = description;
         this.damage = damage;
         this.health = health;
-
 
     }
 

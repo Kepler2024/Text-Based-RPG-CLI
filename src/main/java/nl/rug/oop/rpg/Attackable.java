@@ -4,4 +4,6 @@ public interface Attackable {
   int getDamage();
 
   int getHealth();
+
+  void takeDamage(int damage);
 }

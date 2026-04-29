@@ -22,10 +22,12 @@ public class Player implements Attackable {
     this.currentRoom = room;
   }
 
+  @Override
   public int getHealth() {
     return health;
   }
 
+  @Override
   public int getDamage() {
     return damage;
   }
