@@ -1,5 +1,6 @@
 package nl.rug.oop.rpg;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
@@ -22,14 +23,20 @@ public class Main {
     while (true) {
       System.out.println("What do you want to do?");
 
-      System.out.println(" (0) Look around");
+            System.out.println(" (0) Look around");
+            System.out.println(" (1) Move to another room");
 
-      int input = scanner.nextInt();
-
-      if (input == 0) {
-        player.currentRoom.inspect();
-      }
-    }
+            int input = scanner.nextInt();
+                
+            if(input == 0){
+                player.currentRoom.inspect();
+            } else if(input == 1){
+                ArrayList<Door> doors = player.currentRoom.doors;
+                for (Door door : doors) {
+                    System.out.println(" ( " + doors.indexOf(door) + " ) " + door.description);
+                }
+            }
+        }
 
   }
 }
