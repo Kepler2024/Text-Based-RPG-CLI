@@ -1,0 +1,12 @@
+- [x] TASKS 1.1
+- [ ] TASKS 1.2
+- [x] TASKS 1.3
+- [x] TASKS 1.4
+- [x] TASKS 1.5
+- [ ] TASKS 1.6
+- [ ] TASKS 1.7
+- [ ] TASKS 1.8
+- [ ] TASKS 1.9
+- [ ] TASKS 1.10
+- [ ] TASKS 1.11
+- [ ] TASKS 1.12
