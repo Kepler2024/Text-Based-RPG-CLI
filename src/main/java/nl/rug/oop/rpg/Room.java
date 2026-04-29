@@ -7,7 +7,7 @@ public class Room implements Inspectable {
     public String description;
 
     public ArrayList<Door> doors = new ArrayList<>();
-    public List<NPC> npcs = new ArrayList<>();
+    public ArrayList<NPC> npcs = new ArrayList<>();
 
     public Room(String description, ArrayList<Door> doors) {
         this.description = description;
@@ -27,7 +27,7 @@ public class Room implements Inspectable {
         npcs.add(npc);
     }
 
-    public List<NPC> getNPCs() {
+    public ArrayList<NPC> getNPCs() {
         return npcs;
     }
 }
