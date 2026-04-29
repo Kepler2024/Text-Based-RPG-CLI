@@ -1,8 +1,6 @@
 package nl.rug.oop.rpg;
 
-// TODO: The interaction menu should be augmented with 
-// TODO: an option to select a Door to go through after looking around.
-public class Door implements Inspectable, Iteractable {
+public class Door implements Inspectable, Interactable {
   public String description;
   public Room destination;
 
@@ -11,6 +9,7 @@ public class Door implements Inspectable, Iteractable {
     System.out.println(description);
   }
 
+  @Override
   public void interact(Player player) {
     player.currentRoom = destination;
   }

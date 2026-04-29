@@ -48,9 +48,26 @@ public class Main {
                     System.out.println("Options does not exist, try again.");
                 }
             }
+            else if (input == 2) {
 
+                System.out.println("You look if there’s someone here.");
+
+                ArrayList<NPC> npcs = new ArrayList<>(player.currentRoom.getNPCs());
+
+                if (npcs.isEmpty()) {
+                    System.out.println("There is no one here.");
+                    continue;
+                }
+
+                System.out.println("You see:");
+
+                for (int i = 0; i < npcs.size(); i++) {
+                    System.out.println("  (" + i + ") " + npcs.get(i).description);
+                }
+
+
+                }
 
         }
-
-  }
+    } 
 }
