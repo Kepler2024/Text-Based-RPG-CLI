@@ -24,7 +24,10 @@ public class Main {
       System.out.println("What do you want to do?");
 
             System.out.println(" (0) Look around");
-            System.out.println(" (1) Move to another room");
+            System.out.println(" (1) Look for a way out");
+            System.out.println(" (2) Look for company");
+            System.out.println(" (3) Change difficulty");
+            
 
             int input = scanner.nextInt();
                 
@@ -62,11 +65,12 @@ public class Main {
                 System.out.println("You see:");
 
                 for (int i = 0; i < npcs.size(); i++) {
-                    System.out.println("  (" + i + ") " + npcs.get(i).description);
+                    System.out.println("  (" + i + ") " + npcs.get(i).getNPCDescription());
                 }
-
-
-                }
+            } 
+            else if (input == 3) {
+                System.out.println("You change the difficulty.");
+            }
 
         }
     } 
