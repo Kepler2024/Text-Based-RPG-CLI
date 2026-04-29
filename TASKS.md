@@ -4,7 +4,7 @@
 - [x] TASKS 1.4
 - [x] TASKS 1.5
 - [x] TASKS 1.6
-- [ ] TASKS 1.7
+- [x] TASKS 1.7
 - [ ] TASKS 1.8
 - [ ] TASKS 1.9
 - [ ] TASKS 1.10

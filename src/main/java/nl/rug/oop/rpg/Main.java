@@ -35,7 +35,21 @@ public class Main {
                 for (Door door : doors) {
                     System.out.println(" ( " + doors.indexOf(door) + " ) " + door.description);
                 }
+                System.out.println("Which door do you take? (-1 : stay here)");
+                int doorInput = scanner.nextInt();
+
+                if(doorInput == -1) {
+                    System.out.println("You decide to stay in the current room.");
+                } else if(doorInput >= 0 && doorInput < doors.size()) {
+                    Door selectedDoor = doors.get(doorInput);
+                    selectedDoor.interact(player);
+                    System.out.println("You go through the door");
+                } else {
+                    System.out.println("Options does not exist, try again.");
+                }
             }
+
+
         }
 
   }
