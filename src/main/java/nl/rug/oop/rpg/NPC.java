@@ -48,7 +48,8 @@ public class NPC implements Inspectable, Interactable {
 
     }
 
-    public String getNPCDescription() {
+
+    public String getDescription() {
         return description;
     }
 
