@@ -20,4 +20,11 @@ public class Enemy extends NPC implements Attackable {
   public boolean isAlive() {
     return health > 0;
   }
+
+  @Override
+  public void die() {
+    if (!isAlive()) {
+      System.out.println("Enemy has died.");
+    }
+  }
 }
