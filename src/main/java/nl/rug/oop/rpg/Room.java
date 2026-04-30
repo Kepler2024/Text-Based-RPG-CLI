@@ -32,6 +32,10 @@ public class Room implements Inspectable {
         npcs.add(npc);
     }
 
+    public void removeNPC(NPC npc) {
+        npcs.remove(npc);
+    }
+
     public ArrayList<NPC> getNPCs() {
         return npcs;
     }
