@@ -6,8 +6,10 @@ public class Player implements Attackable {
   private int health;
   private int damage;
 
-  public Player(String name) {
+  public Player(String name, int health, int damage) {
     this.name = name;
+    this.health = health;
+    this.damage = damage;
   }
 
   public String getName() {
