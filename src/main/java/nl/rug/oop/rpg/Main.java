@@ -16,7 +16,7 @@ public class Main {
   public static void main(String[] args) {
     Room initialRoom = new Room("You are in a large, brightly lit hall.", new java.util.ArrayList<>());
 
-    Player player = new Player("Hero");
+    Player player = new Player("Hero", 100, 10);
     player.setCurrentRoom(initialRoom);
 
     Scanner scanner = new Scanner(System.in);
@@ -70,7 +70,6 @@ public class Main {
 
           if (npcInput >= 0 && npcInput < npcs.size()) {
             npcs.get(npcInput).interact(player);
-
           }
         } else if (input == 3) {
           System.out.println("You change the difficulty.");
