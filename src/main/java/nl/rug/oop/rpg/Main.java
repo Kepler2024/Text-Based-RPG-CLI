@@ -43,7 +43,6 @@ public class Main {
           if (doorInput == -1) {
             System.out.println("You decide to stay in the current room.");
           } else if (doorInput >= 0 && doorInput < doors.size()) {
-          } else if (doorInput >= 0 && doorInput < doors.size()) {
             Door selectedDoor = doors.get(doorInput);
             selectedDoor.interact(player);
             System.out.println("You go through the door");
@@ -51,8 +50,6 @@ public class Main {
             System.out.println("Options does not exist, try again.");
           }
         } else if (input == 2) {
-        } else if (input == 2) {
-
           System.out.println("You look if there’s someone here.");
 
           ArrayList<NPC> npcs = new ArrayList<>(player.getCurrentRoom().getNPCs());
