@@ -3,13 +3,19 @@ package nl.rug.oop.rpg;
 public class NPC implements Inspectable, Interactable {
 
     private final String description;
+    private final String name;
     protected int damage;
     protected int health;
 
-    public NPC(String description, int damage, int health) {
+    public NPC(String name, String description, int damage, int health) {
+        this.name = name;
         this.description = description;
         this.damage = damage;
         this.health = health;
+    }
+
+    public String getName() {
+        return name;
     }
 
     @Override

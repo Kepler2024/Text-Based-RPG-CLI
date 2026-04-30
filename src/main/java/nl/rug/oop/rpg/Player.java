@@ -49,10 +49,27 @@ public class Player implements Attackable {
         target.takeDamage(damage);
     }
 
-    @Override
-    public void die() {
-        if (!isAlive()) {
-            System.out.println("Game Over!");
+    // @Override
+    // public void die() {
+    // if (!isAlive()) {
+    // System.out.println("Game Over!");
+    // }
+    // }
+
+    public void attackEnemy(Enemy enemy) {
+        enemy.takeDamage(damage);
+        System.out.println("You attacked " + enemy.getName() + " for " + damage + " damage.");
+        if (enemy.isAlive()) {
+            System.out.println(enemy.getName() + " has " + enemy.getHealth() + " health remaining.");
+        } else {
+            System.out.println("You have defeated " + enemy.getName() + "!");
+        }
+        this.takeDamage(enemy.getDamage());
+        System.out.println(enemy.getName() + " attacked you for " + enemy.getDamage() + " damage.");
+        if (isAlive()) {
+            System.out.println("You have " + health + " health remaining.");
+        } else {
+            System.out.println("You have been defeated by " + enemy.getName() + "!");
         }
     }
 }

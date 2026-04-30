@@ -1,9 +1,11 @@
 package nl.rug.oop.rpg;
 
+import java.util.Scanner;
+
 public class Enemy extends NPC implements Attackable {
 
-    public Enemy(String description, int damage, int health) {
-        super(description, damage, health);
+    public Enemy(String name, String description, int damage, int health) {
+        super(name, description, damage, health);
     }
 
     @Override
@@ -21,10 +23,36 @@ public class Enemy extends NPC implements Attackable {
         return health > 0;
     }
 
-    @Override
-    public void die() {
-        if (!isAlive()) {
-            System.out.println("Enemy has died.");
+    private void printCombatMenu() {
+        System.out.println("What do you want to do?");
+        System.out.println(" (0) Attack");
+        System.out.println(" (1) Run away");
+    }
+
+    public void handleInput(int input, Player player, Scanner scanner) {
+        switch (input) {
+            case 0 -> player.attack(this);
+
+            // case 1 ->
+            default -> System.out.println("You did nothing.(Invalid option)");
         }
     }
+
+    @Override
+    public void interact(Player player) {
+        System.out.println("You encounter an enemy!");
+        Scanner scanner = new Scanner(System.in);
+
+        while (isAlive() && player.isAlive()) {
+            printCombatMenu();
+            int input = scanner.nextInt();
+            handleInput(input, player, scanner);
+        }
+
+        if (!isAlive()) {
+            player.getCurrentRoom().removeNPC(this);
+        }
+        System.out.println("Combat Over!");
+    }
+
 }
