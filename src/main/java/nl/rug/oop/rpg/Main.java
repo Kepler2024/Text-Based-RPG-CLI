@@ -65,7 +65,7 @@ public class Main {
                     continue;
                 }
 
-                System.out.println("You see:");
+                System.out.println("You see: ");
 
                 for (int i = 0; i < npcs.size(); i++) {
                     System.out.println("  (" + i + ") " + npcs.get(i).getNPCDescription());
