@@ -13,73 +13,94 @@ public class Main {
      * @param args - command line arguments
      */
     public static void main(String[] args) {
-        Room initialRoom = new Room("You are in a large, brightly lit hall.", new java.util.ArrayList<>());
-
+        Room initialRoom = new Room("You are in a large, brightly lit hall.", new ArrayList<>(), new ArrayList<>());
         Player player = new Player("Hero", 100, 10);
         player.setCurrentRoom(initialRoom);
 
+        startGame(player);
+    }
+
+    public static void startGame(Player player) {
         Scanner scanner = new Scanner(System.in);
+
         while (true) {
-            System.out.println("What do you want to do?");
-            System.out.println(" (0) Look around");
-            System.out.println(" (1) Look for a way out");
-            System.out.println(" (2) Look for company");
-            System.out.println(" (3) Change difficulty");
-
+            printMenu();
             int input = scanner.nextInt();
+            handleInput(input, player, scanner);
+        }
+    }
 
-            if (input == 0) {
-                player.getCurrentRoom().inspect();
-            } else if (input == 1) {
-                System.out.println("You look if there is a door");
+    public static void printMenu() {
+        System.out.println("What do you want to do?");
+        System.out.println(" (0) Look around");
+        System.out.println(" (1) Look for a way out");
+        System.out.println(" (2) Look for company");
+        System.out.println(" (3) Change difficulty");
+    }
 
-                ArrayList<Door> doors = player.getCurrentRoom().doors;
+    public static void handleInput(int input, Player player, Scanner scanner) {
+        switch (input) {
+            case 0 -> player.getCurrentRoom().inspect();
 
-                for (Door door : doors) {
-                    System.out.println(" ( " + doors.indexOf(door) + " ) " + door.description);
-                }
+            case 1 -> handleDoors(player, scanner);
 
-                if (doors.isEmpty()) {
-                    System.out.println("There are no doors");
-                }
+            case 2 -> handleNPCs(player, scanner);
 
-                System.out.println("Which door do you take? (-1 : stay here)");
-                int doorInput = scanner.nextInt();
+            case 3 -> System.out.println("You change the difficulty.");
 
-                if (doorInput == -1) {
-                    System.out.println("You decide to stay in the current room.");
-                } else if (doorInput >= 0 && doorInput < doors.size()) {
-                    Door selectedDoor = doors.get(doorInput);
-                    selectedDoor.interact(player);
-                    System.out.println("You go through the door");
-                } else {
-                    System.out.println("Options does not exist, try again.");
-                }
-            } else if (input == 2) {
-                System.out.println("You look if there’s someone here.");
+            default -> System.out.println("Invalid option, try again.");
+        }
+    }
 
-                ArrayList<NPC> npcs = new ArrayList<>(player.getCurrentRoom().getNPCs());
+    public static void handleDoors(Player player, Scanner scanner) {
+        System.out.println("You look if there is a door");
 
-                if (npcs.isEmpty()) {
-                    System.out.println("There is no one here.");
-                    continue;
-                }
+        ArrayList<Door> doors = player.getCurrentRoom().getDoors();
 
-                System.out.println("You see: ");
+        for (int i = 0; i < doors.size(); i++) {
+            System.out.println(" ( " + i + " ) " + doors.get(i).getDescription());
+        }
 
-                for (int i = 0; i < npcs.size(); i++) {
-                    System.out.println("  (" + i + ") " + npcs.get(i).getNPCDescription());
-                }
+        if (doors.isEmpty()) {
+            System.out.println("There are no doors");
+            return;
+        }
 
-                System.out.println("Interact ? (-1 : do nothing)");
-                int npcInput = scanner.nextInt();
+        System.out.println("Which door do you take? (-1 : stay here)");
+        int doorInput = scanner.nextInt();
 
-                if (npcInput >= 0 && npcInput < npcs.size()) {
-                    npcs.get(npcInput).interact(player);
-                }
-            } else if (input == 3) {
-                System.out.println("You change the difficulty.");
-            }
+        if (doorInput == -1) {
+            System.out.println("You decide to stay in the current room.");
+        } else if (doorInput >= 0 && doorInput < doors.size()) {
+            Door selectedDoor = doors.get(doorInput);
+            selectedDoor.interact(player);
+            System.out.println("You go through the door");
+        } else {
+            System.out.println("Option does not exist.");
+        }
+    }
+
+    public static void handleNPCs(Player player, Scanner scanner) {
+        System.out.println("You look if there’s someone here.");
+
+        ArrayList<NPC> npcs = new ArrayList<>(player.getCurrentRoom().getNPCs());
+
+        if (npcs.isEmpty()) {
+            System.out.println("There is no one here.");
+            return;
+        }
+
+        System.out.println("You see:");
+
+        for (int i = 0; i < npcs.size(); i++) {
+            System.out.println(" (" + i + ") " + npcs.get(i).getNPCDescription());
+        }
+
+        System.out.println("Interact? (-1 : do nothing)");
+        int npcInput = scanner.nextInt();
+
+        if (npcInput >= 0 && npcInput < npcs.size()) {
+            npcs.get(npcInput).interact(player);
         }
     }
 }

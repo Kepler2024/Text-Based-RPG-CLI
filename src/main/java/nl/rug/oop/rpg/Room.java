@@ -3,15 +3,20 @@ package nl.rug.oop.rpg;
 import java.util.ArrayList;
 
 public class Room implements Inspectable {
-    public String description;
+    private String description;
 
-    public ArrayList<Door> doors = new ArrayList<>();
+    private ArrayList<Door> doors = new ArrayList<>();
 
-    public ArrayList<NPC> npcs = new ArrayList<>();
+    private ArrayList<NPC> npcs = new ArrayList<>();
 
-    public Room(String description, ArrayList<Door> doors) {
+    public Room(String description, ArrayList<Door> doors, ArrayList<NPC> npcs) {
         this.description = description;
         this.doors = doors;
+        this.npcs = npcs;
+    }
+
+    public ArrayList<Door> getDoors() {
+        return doors;
     }
 
     public void addDoor(Door door) {
@@ -23,12 +28,19 @@ public class Room implements Inspectable {
         System.out.println("You see: " + description + "The room has " + doors.size() + " doors.");
     }
 
-
     public void addNPC(NPC npc) {
         npcs.add(npc);
     }
 
     public ArrayList<NPC> getNPCs() {
         return npcs;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getDescription() {
+        return description;
     }
 }
