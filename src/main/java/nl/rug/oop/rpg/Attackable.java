@@ -1,14 +1,14 @@
 package nl.rug.oop.rpg;
 
 public interface Attackable {
-  int getDamage();
+    int getDamage();
 
-  int getHealth();
+    int getHealth();
 
-  void takeDamage(int damage);
+    void takeDamage(int damage);
 
-  boolean isAlive();
+    boolean isAlive();
 
-  void attack(Attackable target);
+    void attack(Attackable target);
 
 }
