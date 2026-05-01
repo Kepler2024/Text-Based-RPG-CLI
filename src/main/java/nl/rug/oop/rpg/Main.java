@@ -37,6 +37,7 @@ public class Main {
         System.out.println(" (1) Look for a way out");
         System.out.println(" (2) Look for company");
         System.out.println(" (3) Change difficulty");
+        System.out.println(" (4) Check Inventory");
     }
 
     public static void handleInput(int input, Player player, Scanner scanner) {
@@ -48,6 +49,8 @@ public class Main {
             case 2 -> handleNPCs(player, scanner);
 
             case 3 -> System.out.println("You change the difficulty.");
+
+            case 4 -> handleItems(player, scanner);
 
             default -> System.out.println("Invalid option, try again.");
         }
@@ -103,5 +106,9 @@ public class Main {
         if (npcInput >= 0 && npcInput < npcs.size()) {
             npcs.get(npcInput).interact(player);
         }
+    }
+
+    public static void handleItems(Player player, Scanner scanner) {
+
     }
 }
