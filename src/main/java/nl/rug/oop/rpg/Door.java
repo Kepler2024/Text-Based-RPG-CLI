@@ -31,6 +31,8 @@ public class Door implements Inspectable, Interactable {
 
     @Override
     public void interact(Player player) {
+
         player.setCurrentRoom(destination);
+        player.addItem(new ShieldItem());
     }
 }

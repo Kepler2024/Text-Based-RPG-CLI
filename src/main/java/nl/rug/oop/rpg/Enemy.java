@@ -69,6 +69,7 @@ public class Enemy extends NPC implements Attackable {
 
         if (!isAlive()) {
             player.getCurrentRoom().removeNPC(this);
+            player.addItem((new ElixirItem()));
         }
         System.out.println("Combat Over!");
     }

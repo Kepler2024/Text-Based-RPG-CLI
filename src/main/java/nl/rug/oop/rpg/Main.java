@@ -1,5 +1,7 @@
 package nl.rug.oop.rpg;
 
+import java.awt.desktop.ScreenSleepEvent;
+import java.sql.SQLSyntaxErrorException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -135,6 +137,40 @@ public class Main {
     }
 
     public static void handleItems(Player player, Scanner scanner) {
+        ArrayList<Item> items = player.getInventory();
+
+        if (items.isEmpty()) {
+            System.out.println("Your inventory is empty");
+            return;
+        }
+
+        System.out.println("Inventory:");
+
+        for (int i = 0; i < items.size(); i++) {
+            System.out.println(" (" + i + ") " + items.get(i).getName());
+        }
+
+        System.out.println("Select item to use (-1 to cancel): ");
+        int choice = scanner.nextInt();
+
+        if (choice == -1) {
+            return;
+        }
+
+        if (choice >= 0 && choice < items.size()) {
+            Item selected = items.get(choice);
+            selected.use(player);
+            if (selected instanceof ElixirItem) {
+                items.remove(choice);
+            }
+
+
+            System.out.println("You selected: " + selected.getName());
+            selected.inspect();
+
+        } else {
+            System.out.println("Invalid choice");
+        }
 
     }
 }
