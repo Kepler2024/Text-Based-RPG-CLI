@@ -65,13 +65,9 @@ public class Player implements Attackable {
         return health > 0;
     }
 
-    public ArrayList<Item> getInventory() {
-        return inventory;
-    }
-
     public void addItem(Item item) {
         inventory.add(item);
-        System.out.print("You received: " + item.getName());
+        System.out.println("You received: " + item.getName());
     }
 
     public void showInventory() {
@@ -107,17 +103,13 @@ public class Player implements Attackable {
         shieldActive = true;
     }
 
-    // @Override
-    // public void die() {
-    // if (!isAlive()) {
-    // System.out.println("Game Over!");
-    // }
-    // }
+    public ArrayList<Item> getInventory() {
+        return inventory;
+    }
+
 
     public void attackEnemy(Enemy enemy) {
         Scanner scanner = new Scanner(System.in);
-
-        // 1️⃣ Player attacks enemy
         attack(enemy);
 
         if (!enemy.isAlive()) {
@@ -127,21 +119,18 @@ public class Player implements Attackable {
             return;
         }
 
-        System.out.println(enemy.getName() + " has " + enemy.getHealth() + " health remaining.");
 
-        // 2️⃣ Ask about shield BEFORE damage
-        System.out.println("Do you want to use a shield? (yes/no)");
-        String input = scanner.nextLine();
         Item shield = getShield();
-
-        if (input.equalsIgnoreCase("yes") && shield != null) {
-            shield.use(this);      // activates shieldActive
-            inventory.remove(shield);
+        if (shield != null) {
+            System.out.println("Do you want to use a shield? (yes/no)");
+            String input = scanner.nextLine();
+            if (input.equalsIgnoreCase("yes")) {
+                shield.use(this);
+                inventory.remove(shield);
+            }
         }
 
-        // 3️⃣ Enemy attacks player (shield may block inside takeDamage)
-        this.takeDamage(enemy.getDamage());
-        System.out.println(enemy.getName() + " attacked you for " + enemy.getDamage() + " damage.");
+        enemy.attack(this);
 
         if (!isAlive()) {
             System.out.println("You have been defeated by " + enemy.getName() + "!");

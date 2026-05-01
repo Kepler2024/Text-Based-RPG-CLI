@@ -1,7 +1,5 @@
 package nl.rug.oop.rpg;
 
-import java.awt.desktop.ScreenSleepEvent;
-import java.sql.SQLSyntaxErrorException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -32,6 +30,7 @@ public class Main {
         while (player.isAlive()) {
             printMenu();
             int input = scanner.nextInt();
+            scanner.nextLine();
             handleInput(input, player, scanner);
         }
         System.out.println("Game over!");
@@ -89,14 +88,14 @@ public class Main {
 
         ArrayList<Door> doors = player.getCurrentRoom().getDoors();
 
-        for (int i = 0; i < doors.size(); i++) {
-            System.out.println(" ( " + i + " ) " + doors.get(i).getDescription());
-        }
-
         if (doors.isEmpty()) {
             System.out.println("There are no doors");
             return;
         }
+        for (int i = 0; i < doors.size(); i++) {
+            System.out.println(" ( " + i + " ) " + doors.get(i).getDescription());
+        }
+
 
         System.out.println("Which door do you take? (-1 : stay here)");
         int doorInput = scanner.nextInt();
@@ -152,6 +151,7 @@ public class Main {
 
         System.out.println("Select item to use (-1 to cancel): ");
         int choice = scanner.nextInt();
+        scanner.nextLine();
 
         if (choice == -1) {
             return;
@@ -160,9 +160,7 @@ public class Main {
         if (choice >= 0 && choice < items.size()) {
             Item selected = items.get(choice);
             selected.use(player);
-            if (selected instanceof ElixirItem) {
-                items.remove(choice);
-            }
+            items.remove(choice);
 
 
             System.out.println("You selected: " + selected.getName());

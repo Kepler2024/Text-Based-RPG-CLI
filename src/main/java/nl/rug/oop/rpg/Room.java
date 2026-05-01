@@ -25,7 +25,7 @@ public class Room implements Inspectable {
 
     @Override
     public void inspect() {
-        System.out.println("You see: " + description + "The room has " + doors.size() + " doors.");
+        System.out.println("You see: " + description + " The room has " + doors.size() + " doors.");
     }
 
     public void addNPC(NPC npc) {
