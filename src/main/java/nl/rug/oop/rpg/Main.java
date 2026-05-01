@@ -1,6 +1,7 @@
 package nl.rug.oop.rpg;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -13,7 +14,10 @@ public class Main {
      * @param args - command line arguments
      */
     public static void main(String[] args) {
-        Room initialRoom = new Room("You are in a large, brightly lit hall.", new ArrayList<>(), new ArrayList<>());
+
+        Enemy ogre = new Enemy("Gargoyle", "A pale dark flying entity", 75, 5);
+
+        Room initialRoom = new Room("You are in a large, brightly lit hall.", new ArrayList<>(), new ArrayList<>(List.of(ogre)));
         Player player = new Player("Hero", 100, 10);
         player.setCurrentRoom(initialRoom);
 
@@ -48,10 +52,32 @@ public class Main {
 
             case 2 -> handleNPCs(player, scanner);
 
-            case 3 -> System.out.println("You change the difficulty.");
+            case 3 -> handleDifficulty(player, scanner);
 
             case 4 -> handleItems(player, scanner);
 
+            default -> System.out.println("Invalid option, try again.");
+        }
+    }
+
+    public static void handleDifficulty(Player player, Scanner scanner) {
+        System.out.println("Difficulty options:");
+        System.out.println(" (0) Easy");
+        System.out.println(" (1) Medium");
+        System.out.println(" (2) Hard");
+
+        int difficultyInput = scanner.nextInt();
+
+
+        // Difficulty multiplier changes enemy damage dealt to a player:
+        // easy = 0.75 damage
+        // medium = 1.0 damage
+        // hard = 1.25 damage
+
+        switch (difficultyInput) {
+            case 0 -> Settings.setDifficultyMultiplier(0.75f);
+            case 1 -> Settings.setDifficultyMultiplier(1.0f);
+            case 2 -> Settings.setDifficultyMultiplier(1.75f);
             default -> System.out.println("Invalid option, try again.");
         }
     }

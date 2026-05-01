@@ -37,6 +37,12 @@ public class Player implements Attackable {
     @Override
     public void takeDamage(int damage) {
         health -= damage;
+
+        if (health < 0) {
+            health = 0;
+        }
+
+        System.out.println("You have " + health + " health remaining.");
     }
 
     @Override
@@ -46,7 +52,10 @@ public class Player implements Attackable {
 
     @Override
     public void attack(Attackable target) {
-        target.takeDamage(damage);
+        float totalMultiplier = Settings.getDifficultyMultiplier();
+        int finalDamage = (int) (damage * totalMultiplier);
+        System.out.println("You dealt " + finalDamage + " damage.");
+        target.takeDamage(finalDamage);
     }
 
     // @Override
