@@ -32,11 +32,11 @@ public class NPC implements Inspectable, Interactable {
     }
 
     /**
-     * Prints the description of the NPC to System.out.
+     * Prints the description of the NPC.
      */
     @Override
     public void inspect() {
-        System.out.println(description);
+        getNPCDescription();
     }
 
     /**
@@ -50,14 +50,6 @@ public class NPC implements Inspectable, Interactable {
         System.out.println("NPC says Hello");
     }
 
-    /**
-     * Returns the description of the NPC.
-     *
-     * @return the NPC's description
-     */
-    public String getNPCDescription() {
-        return description;
-    }
 
     /**
      * Returns the damage value of the NPC.
@@ -75,6 +67,10 @@ public class NPC implements Inspectable, Interactable {
      */
     public int getHealth() {
         return health;
+    }
+
+    public String getNPCDescription() {
+        return description;
     }
 
 }

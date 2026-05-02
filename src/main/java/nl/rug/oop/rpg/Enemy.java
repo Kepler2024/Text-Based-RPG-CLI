@@ -41,9 +41,9 @@ public class Enemy extends NPC implements Attackable {
         System.out.println(" (1) Run away");
     }
 
-    public void handleInput(int input, Player player) {
+    private void handleInput(int input, Player player) {
         switch (input) {
-            case 0 -> player.attackEnemy(this);
+            case 0 -> player.attack(this);
             // case 1 ->
             default -> System.out.println("You did nothing.(Invalid option)");
         }
@@ -72,15 +72,18 @@ public class Enemy extends NPC implements Attackable {
             printCombatMenu();
             int input = scanner.nextInt();
             handleInput(input, player);
-        }
-        if (isAlive()) {
-            hasShield(player, scanner);
-            attack(player);
+
+            // enemy attacks back only if still alive, offer shield first
+            if (isAlive()) {
+                hasShield(player, scanner);
+                attack(player);
+            }
         }
 
 
         if (!isAlive()) {
-            player.getCurrentRoom().removeNPC(this);
+            player.getCurrentRoom().removeNPC(this);// remove enemy from room on death
+            player.addItem(new ElixirItem());
         }
         System.out.println("Combat Over!");
     }
