@@ -11,39 +11,82 @@ public class Player implements Attackable {
     private ArrayList<Item> inventory = new ArrayList<>();
     private boolean shieldActive = false;
 
-
+    /**
+     * Constructs a new Player with the given name, health, and damage.
+     *
+     * @param name   the name of the player
+     * @param health the starting health of the player
+     * @param damage the damage the player deals per attack
+     */
     public Player(String name, int health, int damage) {
         this.name = name;
         this.health = health;
         this.damage = damage;
     }
 
+    /**
+     * Returns the name of the player.
+     *
+     * @return the player's name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the room the player is currently in.
+     *
+     * @return the player's current room
+     */
     public Room getCurrentRoom() {
         return currentRoom;
     }
 
+    /**
+     * Sets the room the player is currently in.
+     *
+     * @param room the room to move the player to
+     */
     public void setCurrentRoom(Room room) {
         this.currentRoom = room;
     }
 
+    /**
+     * Returns the player's inventory.
+     *
+     * @return the list of items in the player's inventory
+     */
     public ArrayList<Item> getItem() {
         return inventory;
     }
 
+    /**
+     * Returns the current health of the player.
+     *
+     * @return the player's current health
+     */
     @Override
     public int getHealth() {
         return health;
     }
 
+    /**
+     * Returns the damage value of the player.
+     *
+     * @return the player's damage
+     */
     @Override
     public int getDamage() {
         return damage;
     }
 
+    /**
+     * Reduces the player's health by the given damage amount.
+     * If a shield is active, the attack is blocked instead and the shield is deactivated.
+     * Health cannot drop below 0.
+     *
+     * @param damage the amount of damage to apply
+     */
     @Override
     public void takeDamage(int damage) {
         if (shieldActive) {
@@ -60,16 +103,29 @@ public class Player implements Attackable {
         System.out.println("You have " + health + " health remaining.");
     }
 
+    /**
+     * Returns whether the player is still alive.
+     *
+     * @return true if the player's health is above 0, false otherwise
+     */
     @Override
     public boolean isAlive() {
         return health > 0;
     }
 
+    /**
+     * Adds an item to the player's inventory and prints a message to System.out.
+     *
+     * @param item the item to add
+     */
     public void addItem(Item item) {
         inventory.add(item);
         System.out.println("You received: " + item.getName());
     }
 
+    /**
+     * Prints the contents of the player's inventory to System.out.
+     */
     public void showInventory() {
         System.out.println("Inventory: ");
         for (int i = 0; i < inventory.size(); i++) {
@@ -77,11 +133,21 @@ public class Player implements Attackable {
         }
     }
 
+    /**
+     * Heals the player by the given amount and prints a message to System.out.
+     *
+     * @param amount the amount of health to restore
+     */
     public void heal(int amount) {
         health += amount;
         System.out.println("You gained " + amount + " health!");
     }
 
+    /**
+     * Attacks the given target, dealing damage scaled by the current difficulty multiplier.
+     *
+     * @param target the attackable entity to deal damage to
+     */
     @Override
     public void attack(Attackable target) {
         float totalMultiplier = Settings.getDifficultyMultiplier();
@@ -90,6 +156,11 @@ public class Player implements Attackable {
         target.takeDamage(finalDamage);
     }
 
+    /**
+     * Searches the player's inventory for a Shield item.
+     *
+     * @return the ShieldItem if found, or null if the player has no shield
+     */
     public Item getShield() {
         for (Item item : inventory) {
             if (item.getName().equals("Shield")) {
@@ -99,15 +170,28 @@ public class Player implements Attackable {
         return null;
     }
 
+    /**
+     * Activates the player's shield, causing the next incoming attack to be blocked.
+     */
     public void activateShield() {
         shieldActive = true;
     }
 
+    /**
+     * Returns the player's inventory.
+     *
+     * @return the list of items in the player's inventory
+     */
     public ArrayList<Item> getInventory() {
         return inventory;
     }
 
-
+    /**
+     * Attacks the given enemy, then allows the player to optionally use a shield
+     * before the enemy Hit back. Handles the full single-turn combat exchange.
+     *
+     * @param enemy the enemy to attack
+     */
     public void attackEnemy(Enemy enemy) {
         Scanner scanner = new Scanner(System.in);
         attack(enemy);
@@ -118,7 +202,6 @@ public class Player implements Attackable {
             addItem(new ElixirItem());
             return;
         }
-
 
         Item shield = getShield();
         if (shield != null) {

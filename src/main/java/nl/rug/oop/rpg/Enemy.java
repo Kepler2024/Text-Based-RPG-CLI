@@ -49,6 +49,18 @@ public class Enemy extends NPC implements Attackable {
         }
     }
 
+    private void hasShield(Player player, Scanner scanner) {
+        Item shield = player.getShield();
+        if (shield != null) {
+            System.out.println("You have a Shield! Use it to block the next attack? (0) Yes  (1) No");
+            int choice = scanner.nextInt();
+            if (choice == 0) {
+                shield.use(player);
+                player.getInventory().remove(shield);
+            }
+        }
+    }
+
     @Override
     public void interact(Player player) {
         System.out.println("You encounter an enemy!");
@@ -61,6 +73,11 @@ public class Enemy extends NPC implements Attackable {
             int input = scanner.nextInt();
             handleInput(input, player);
         }
+        if (isAlive()) {
+            hasShield(player, scanner);
+            attack(player);
+        }
+
 
         if (!isAlive()) {
             player.getCurrentRoom().removeNPC(this);
