@@ -175,11 +175,11 @@ public class Game {
 
         if (choice >= 0 && choice < items.size()) {
             Item selected = items.get(choice);
-            selected.use(player);
-            items.remove(choice);
 
             System.out.println("You selected: " + selected.getName());
             selected.inspect();
+            selected.use(player);
+            items.remove(choice);
 
         } else {
             System.out.println("Invalid choice");
