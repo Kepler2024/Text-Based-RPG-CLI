@@ -1,7 +1,5 @@
 package nl.rug.oop.rpg;
 
-import java.util.ArrayList;
-
 public abstract class Item implements Inspectable {
     private String description;
     private String name;
