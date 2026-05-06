@@ -3,12 +3,21 @@ package nl.rug.oop.rpg;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Represents the player character controlled by the user.
+ */
 public class Player implements Attackable {
+    /** The display name of the player. */
     private final String name;
+    /** The base damage the player deals per attack. */
     private final int damage;
+    /** The room the player is currently in. */
     private Room currentRoom;
+    /** The current health of the player. */
     private int health;
+    /** The items the player is carrying. */
     private ArrayList<Item> inventory = new ArrayList<>();
+    /** Whether the player has an active shield blocking the next hit. */
     private boolean shieldActive = false;
 
     /**

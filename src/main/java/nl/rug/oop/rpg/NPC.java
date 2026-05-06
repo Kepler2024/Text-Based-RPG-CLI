@@ -1,10 +1,17 @@
 package nl.rug.oop.rpg;
 
+/**
+ * Represents a non-player character that lives in a room.
+ */
 public class NPC implements Inspectable, Interactable {
 
+    /** The display name of the NPC. */
     protected final String name;
+    /** A short textual description of the NPC. */
     private final String description;
+    /** The damage the NPC deals per attack. */
     protected int damage;
+    /** The current health of the NPC. */
     protected int health;
 
     /**
@@ -68,6 +75,11 @@ public class NPC implements Inspectable, Interactable {
         return health;
     }
 
+    /**
+     * Returns the description of the NPC.
+     *
+     * @return the NPC's description
+     */
     public String getNPCDescription() {
         return description;
     }

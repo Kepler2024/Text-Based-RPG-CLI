@@ -4,14 +4,16 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
- * Manages the main game loop and all player interactions
+ * Manages the main game loop and all player interactions.
  */
 public class Game {
+    /** The player participating in this game. */
     private final Player player;
+    /** The scanner used to read player input from the console. */
     private final Scanner scanner;
 
     /**
-     * Constructs a new game for the given player
+     * Constructs a new game for the given player.
      *
      * @param player  the player that will play this game
      * @param scanner the scanner used to read the player input
@@ -21,6 +23,9 @@ public class Game {
         this.scanner = scanner;
     }
 
+    /**
+     * Runs the main game loop until the player dies.
+     */
     public void start() {
 
         while (player.isAlive()) { // We keep looping as long as the player is alive
@@ -33,9 +38,8 @@ public class Game {
     }
 
     /**
-     * Prints the main interaction menu
+     * Prints the main interaction menu.
      */
-
     private void printMenu() {
         System.out.println("What do you want to do?");
         System.out.println(" (0) Look around");
@@ -46,7 +50,7 @@ public class Game {
     }
 
     /**
-     * Sends the player's menu choice to the correct handler
+     * Sends the player's menu choice to the correct handler.
      *
      * @param input the menu option chosen by the player
      */

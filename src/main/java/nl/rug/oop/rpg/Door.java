@@ -1,25 +1,55 @@
 package nl.rug.oop.rpg;
 
+/**
+ * Represents a door connecting one room to another.
+ */
 public class Door implements Inspectable, Interactable {
+    /** A short textual description of the door. */
     private String description;
+    /** The room this door leads to. */
     private Room destination;
 
+    /**
+     * Constructs a new Door with the given description.
+     *
+     * @param description a short description of the door
+     */
     public Door(String description) {
         this.description = description;
     }
 
+    /**
+     * Returns the description of this door.
+     *
+     * @return the door's description
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Sets the description of this door.
+     *
+     * @param description the new description
+     */
     public void setDescription(String description) {
         this.description = description;
     }
 
+    /**
+     * Returns the room this door leads to.
+     *
+     * @return the door's destination room
+     */
     public Room getDestination() {
         return destination;
     }
 
+    /**
+     * Sets the room this door leads to.
+     *
+     * @param target the room that this door should lead to
+     */
     public void setDestination(Room target) {
         destination = target;
     }
@@ -31,7 +61,6 @@ public class Door implements Inspectable, Interactable {
 
     @Override
     public void interact(Player player) {
-
         player.setCurrentRoom(destination);
     }
 }

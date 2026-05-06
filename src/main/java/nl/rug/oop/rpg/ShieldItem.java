@@ -1,10 +1,13 @@
 package nl.rug.oop.rpg;
 
-public class ShieldItem extends Item{
+/**
+ * A shield item that blocks the next incoming enemy attack.
+ */
+public class ShieldItem extends Item {
     /**
      * Constructs a new Shield item.
      */
-    public ShieldItem(){
+    public ShieldItem() {
         super("Shield", "Blocks one enemy attack");
     }
 
@@ -13,7 +16,7 @@ public class ShieldItem extends Item{
      * @param player the player that is using this item
      */
     @Override
-    public void use(Player player){
+    public void use(Player player) {
         player.activateShield();
         System.out.println("Shield activated");
     }
