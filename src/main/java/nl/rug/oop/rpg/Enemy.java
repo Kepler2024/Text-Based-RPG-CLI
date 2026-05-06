@@ -38,7 +38,7 @@ public class Enemy extends NPC implements Attackable {
     private void printCombatMenu() {
         System.out.println("What do you want to do?");
         System.out.println(" (0) Attack");
-        System.out.println(" (1) Run away");
+        System.out.println(" (1) Run away (Not implemented yet)");
     }
 
     private void handleInput(int input, Player player) {
@@ -79,7 +79,6 @@ public class Enemy extends NPC implements Attackable {
                 attack(player);
             }
         }
-
 
         if (!isAlive()) {
             player.getCurrentRoom().removeNPC(this);// remove enemy from room on death
