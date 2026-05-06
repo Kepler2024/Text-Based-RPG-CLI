@@ -52,15 +52,6 @@ public class Player implements Attackable {
     }
 
     /**
-     * Returns the player's inventory.
-     *
-     * @return the list of items in the player's inventory
-     */
-    public ArrayList<Item> getItem() {
-        return inventory;
-    }
-
-    /**
      * Returns the current health of the player.
      *
      * @return the player's current health
