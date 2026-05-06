@@ -82,7 +82,8 @@ public class Player implements Attackable {
 
     /**
      * Reduces the player's health by the given damage amount.
-     * If a shield is active, the attack is blocked instead and the shield is deactivated.
+     * If a shield is active, the attack is blocked instead and the shield is
+     * deactivated.
      * Health cannot drop below 0.
      *
      * @param damage the amount of damage to apply
@@ -144,7 +145,8 @@ public class Player implements Attackable {
     }
 
     /**
-     * Attacks the given target, dealing damage scaled by the current difficulty multiplier.
+     * Attacks the given target, dealing damage scaled by the current difficulty
+     * multiplier.
      *
      * @param target the attackable entity to deal damage to
      */
@@ -171,7 +173,8 @@ public class Player implements Attackable {
     }
 
     /**
-     * Activates the player's shield, causing the next incoming attack to be blocked.
+     * Activates the player's shield, causing the next incoming attack to be
+     * blocked.
      */
     public void activateShield() {
         shieldActive = true;
@@ -192,6 +195,7 @@ public class Player implements Attackable {
      *
      * @param enemy the enemy to attack
      */
+    @SuppressWarnings("resource")
     public void attackEnemy(Enemy enemy) {
         Scanner scanner = new Scanner(System.in);
         attack(enemy);
