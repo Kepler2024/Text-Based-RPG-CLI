@@ -1,7 +1,12 @@
-- Game:
+# Bugs to fix:
 
-1. When input non-digit character, the game will crash. (e.g. "a", "!", etc.)
+- Gameplay:
 
-- Enemy:
+- [ ] When input non-digit character, the game will crash. (e.g. "a", "!", etc.) --Game
+- [ ] When "Looking for a way out", Door.inspect() is not used. --Game
+- [ ] When "Looking for company", NPC.inspect() is not used. --Game
+- [ ] When input non-digit character, the combat will crash. --Enemy
 
-1. When input non-digit character, the combat will crash.
+- Combat:
+- [ ] The multiplyer actually weakens player's attack when setting to easy mode. I think the multiplyer should only affect the enemy's attack. --Player
+- [ ] There are "attack" and "attackEnemy", totally 2 attacking methods in Player class, one is with multilyer and one is with shield, the latter is not used at all, should be combined. --Player, Enemy.interact()

@@ -1,12 +1,4 @@
-- [x] TASKS 1.1
-- [x] TASKS 1.2
-- [x] TASKS 1.3
-- [x] TASKS 1.4
-- [x] TASKS 1.5
-- [x] TASKS 1.6
-- [x] TASKS 1.7
-- [x] TASKS 1.8
-- [x] TASKS 1.9
-- [x] TASKS 1.10
-- [ ] TASKS 1.11
-- [ ] TASKS 1.12
+# Tasks to do
+
+- Enemy:
+- [ ] Implementing Run away option in combat.
