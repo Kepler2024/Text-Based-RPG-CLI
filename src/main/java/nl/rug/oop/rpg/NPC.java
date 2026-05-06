@@ -36,8 +36,7 @@ public class NPC implements Inspectable, Interactable {
      */
     @Override
     public void inspect() {
-        getNPCDescription();
-        // System.out.println(getNPCDescription());
+        System.out.println(getNPCDescription());
     }
 
     /**
