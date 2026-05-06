@@ -37,6 +37,7 @@ public class NPC implements Inspectable, Interactable {
     @Override
     public void inspect() {
         getNPCDescription();
+        // System.out.println(getNPCDescription());
     }
 
     /**
@@ -49,7 +50,6 @@ public class NPC implements Inspectable, Interactable {
     public void interact(Player player) {
         System.out.println("NPC says Hello");
     }
-
 
     /**
      * Returns the damage value of the NPC.

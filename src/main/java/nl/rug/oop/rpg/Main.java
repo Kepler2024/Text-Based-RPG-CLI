@@ -16,8 +16,10 @@ public class Main {
     public static void main(String[] args) {
 
         Enemy ogre = new Enemy("Gargoyle", "A pale dark flying entity", 75, 5);
+        NPC merchant = new NPC("Godwin", "A friendly merchant with a wide variety of goods.", 100, 0);
 
-        Room initialRoom = new Room("You are in a large, brightly lit hall.", new ArrayList<>(), new ArrayList<>(List.of(ogre)));
+        Room initialRoom = new Room("You are in a large, brightly lit hall.", new ArrayList<>(),
+                new ArrayList<>(List.of(ogre, merchant)));
         Player player = new Player("Hero", 100, 10);
         Scanner scanner = new Scanner(System.in);
         player.setCurrentRoom(initialRoom);
@@ -25,6 +27,5 @@ public class Main {
         Game game = new Game(player, scanner);
         game.start();
     }
-
 
 }
