@@ -3,7 +3,6 @@ package nl.rug.oop.rpg;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-
 /**
  * Manages the main game loop and all player interactions
  */
@@ -24,7 +23,7 @@ public class Game {
 
     public void start() {
 
-        while (player.isAlive()) {  // We keep looping as long as the player is alive
+        while (player.isAlive()) { // We keep looping as long as the player is alive
             printMenu();
             int input = scanner.nextInt();
             scanner.nextLine();
@@ -82,7 +81,6 @@ public class Game {
         for (int i = 0; i < doors.size(); i++) { // List all available doors with their index
             System.out.println(" ( " + i + " ) " + doors.get(i).getDescription());
         }
-
 
         System.out.println("Which door do you take? (-1 : stay here)");
         int doorInput = scanner.nextInt();
@@ -145,7 +143,7 @@ public class Game {
         switch (difficultyInput) {
             case 0 -> Settings.setDifficultyMultiplier(0.75f);
             case 1 -> Settings.setDifficultyMultiplier(1.0f);
-            case 2 -> Settings.setDifficultyMultiplier(1.75f);
+            case 2 -> Settings.setDifficultyMultiplier(1.25f);
             default -> System.out.println("Invalid option, try again.");
         }
     }
@@ -180,7 +178,6 @@ public class Game {
             selected.use(player);
             items.remove(choice);
 
-
             System.out.println("You selected: " + selected.getName());
             selected.inspect();
 
@@ -191,7 +188,3 @@ public class Game {
     }
 
 }
-
-
-
-
