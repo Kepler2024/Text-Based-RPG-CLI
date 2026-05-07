@@ -1,23 +1,38 @@
 package nl.rug.oop.rpg;
 
 import java.util.ArrayList;
-import java.util.Scanner;
 
 /**
  * Represents the player character controlled by the user.
  */
 public class Player implements Attackable {
-    /** The display name of the player. */
+    /**
+     * The display name of the player.
+     */
     private final String name;
-    /** The base damage the player deals per attack. */
+    /**
+     * The base damage the player deals per attack.
+     */
     private final int damage;
-    /** The room the player is currently in. */
+    /**
+     * The maximum health of the player.
+     */
+    private final int maxHealth;
+    /**
+     * The room the player is currently in.
+     */
     private Room currentRoom;
-    /** The current health of the player. */
+    /**
+     * The current health of the player.
+     */
     private int health;
-    /** The items the player is carrying. */
+    /**
+     * The items the player is carrying.
+     */
     private ArrayList<Item> inventory = new ArrayList<>();
-    /** Whether the player has an active shield blocking the next hit. */
+    /**
+     * Whether the player has an active shield blocking the next hit.
+     */
     private boolean shieldActive = false;
 
     /**
@@ -30,6 +45,7 @@ public class Player implements Attackable {
     public Player(String name, int health, int damage) {
         this.name = name;
         this.health = health;
+        this.maxHealth = health;
         this.damage = damage;
     }
 
@@ -68,6 +84,15 @@ public class Player implements Attackable {
     @Override
     public int getHealth() {
         return health;
+    }
+
+    /**
+     * Returns the maximum health of the player.
+     *
+     * @return the player's maximum health
+     */
+    public int getMaxHealth() {
+        return maxHealth;
     }
 
     /**
@@ -152,8 +177,8 @@ public class Player implements Attackable {
      */
     @Override
     public void attack(Attackable target) {
-        float totalMultiplier = Settings.getDifficultyMultiplier();
-        int finalDamage = (int) (damage * totalMultiplier);
+        // Will include other multipliers in the future
+        int finalDamage = (int) (damage);
         System.out.println("You dealt " + finalDamage + " damage.");
         target.takeDamage(finalDamage);
     }
@@ -165,7 +190,7 @@ public class Player implements Attackable {
      */
     public Item getShield() {
         for (Item item : inventory) {
-            if (item.getName().equals("Shield")) {
+            if (item instanceof ShieldItem) {
                 return item;
             }
         }
@@ -189,38 +214,4 @@ public class Player implements Attackable {
         return inventory;
     }
 
-    /**
-     * Attacks the given enemy, then allows the player to optionally use a shield
-     * before the enemy Hit back. Handles the full single-turn combat exchange.
-     *
-     * @param enemy the enemy to attack
-     */
-    @SuppressWarnings("resource")
-    public void attackEnemy(Enemy enemy) {
-        Scanner scanner = new Scanner(System.in);
-        attack(enemy);
-
-        if (!enemy.isAlive()) {
-            System.out.println("You have defeated " + enemy.getName() + "!");
-            heal(1);
-            addItem(new ElixirItem());
-            return;
-        }
-
-        Item shield = getShield();
-        if (shield != null) {
-            System.out.println("Do you want to use a shield? (yes/no)");
-            String input = scanner.nextLine();
-            if (input.equalsIgnoreCase("yes")) {
-                shield.use(this);
-                inventory.remove(shield);
-            }
-        }
-
-        enemy.attack(this);
-
-        if (!isAlive()) {
-            System.out.println("You have been defeated by " + enemy.getName() + "!");
-        }
-    }
 }

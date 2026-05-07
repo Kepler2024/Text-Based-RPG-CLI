@@ -6,13 +6,19 @@ import java.util.ArrayList;
  * Represents a room in the game world that may contain doors and NPCs.
  */
 public class Room implements Inspectable {
-    /** A short textual description of the room. */
+    /**
+     * A short textual description of the room.
+     */
     private String description;
 
-    /** The list of doors that lead out of this room. */
+    /**
+     * The list of doors that lead out of this room.
+     */
     private ArrayList<Door> doors = new ArrayList<>();
 
-    /** The list of NPCs currently present in this room. */
+    /**
+     * The list of NPCs currently present in this room.
+     */
     private ArrayList<NPC> npcs = new ArrayList<>();
 
     /**

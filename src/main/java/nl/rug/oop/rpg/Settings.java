@@ -4,7 +4,9 @@ package nl.rug.oop.rpg;
  * Holds global game settings such as the current difficulty multiplier.
  */
 public class Settings {
-    /** Multiplier applied to attack damage based on the chosen difficulty. */
+    /**
+     * Multiplier applied to attack damage based on the chosen difficulty.
+     */
     private static float difficultyMultiplier = 1.0f;
 
     /**

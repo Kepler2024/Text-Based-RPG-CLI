@@ -4,9 +4,13 @@ package nl.rug.oop.rpg;
  * Base class for items the player can carry and use.
  */
 public abstract class Item implements Inspectable {
-    /** A short textual description of the item. */
+    /**
+     * A short textual description of the item.
+     */
     private String description;
-    /** The display name of the item. */
+    /**
+     * The display name of the item.
+     */
     private String name;
 
     /**

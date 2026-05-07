@@ -15,10 +15,11 @@ public class ElixirItem extends Item {
 
     /**
      * A method to let the user use the elixir gained.
+     *
      * @param player is the player object
      */
 
-    public void use(Player player){
+    public void use(Player player) {
         player.heal(1);
         System.out.println("You used an elixir!");
     }
