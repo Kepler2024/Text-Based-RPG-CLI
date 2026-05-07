@@ -1,15 +1,20 @@
 package nl.rug.oop.rpg;
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
  * Manages the main game loop and all player interactions.
  */
 public class Game {
-    /** The player participating in this game. */
+    /**
+     * The player participating in this game.
+     */
     private final Player player;
-    /** The scanner used to read player input from the console. */
+    /**
+     * The scanner used to read player input from the console.
+     */
     private final Scanner scanner;
 
     /**
@@ -27,12 +32,16 @@ public class Game {
      * Runs the main game loop until the player dies.
      */
     public void start() {
-
         while (player.isAlive()) { // We keep looping as long as the player is alive
             printMenu();
-            int input = scanner.nextInt();
-            scanner.nextLine();
-            handleInput(input);
+            try {
+                int input = scanner.nextInt();
+                scanner.nextLine();
+                handleInput(input);
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid option, try again.");
+                scanner.nextLine();
+            }
         }
         System.out.println("Game over!");
     }
@@ -82,8 +91,11 @@ public class Game {
             System.out.println("There are no doors");
             return;
         }
-        for (int i = 0; i < doors.size(); i++) { // List all available doors with their index
-            System.out.println(" ( " + i + " ) " + doors.get(i).getDescription());
+
+        System.out.println("You see:");
+        for (int i = 0; i < doors.size(); i++) {
+            System.out.print("(" + i + ") ");
+            doors.get(i).inspect();
         }
 
         System.out.println("Which door do you take? (-1 : stay here)");
@@ -117,7 +129,8 @@ public class Game {
         System.out.println("You see:");
 
         for (int i = 0; i < npcs.size(); i++) {
-            System.out.println(" (" + i + ") " + npcs.get(i).getNPCDescription());
+            System.out.print("(" + i + ") ");
+            npcs.get(i).inspect();
         }
 
         System.out.println("Interact? (-1 : do nothing)");

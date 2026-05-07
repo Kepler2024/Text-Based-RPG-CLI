@@ -4,9 +4,9 @@
 
 - Gameplay:
 
-- [ ] When input non-digit character, the game will crash. (e.g. "a", "!", etc.) --Game
-- [ ] When "Looking for a way out", Door.inspect() is not used. --Game
-- [ ] When "Looking for company", NPC.inspect() is not used. --Game
+- [x] When input non-digit character, the game will crash. (e.g. "a", "!", etc.) --Game
+- [x] When "Looking for a way out", Door.inspect() is not used. --Game
+- [ x] When "Looking for company", NPC.inspect() is not used. --Game
 - [ ] When input non-digit character, the combat will crash. --Enemy
 
 - Combat:
