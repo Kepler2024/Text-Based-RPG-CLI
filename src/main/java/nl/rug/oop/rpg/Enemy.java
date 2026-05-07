@@ -1,5 +1,6 @@
 package nl.rug.oop.rpg;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -116,8 +117,14 @@ public class Enemy extends NPC implements Attackable {
 
         while (isAlive() && player.isAlive()) {
             printCombatMenu();
-            int input = scanner.nextInt();
-            handleInput(input, player);
+
+            try {
+                int input = scanner.nextInt();
+                handleInput(input, player);
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid option, try again.");
+                scanner.nextLine();
+            }
 
             // enemy attacks back only if still alive, offer shield first
             if (isAlive()) {
