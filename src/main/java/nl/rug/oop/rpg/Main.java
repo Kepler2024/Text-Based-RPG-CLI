@@ -21,6 +21,7 @@ public class Main {
         Room initialRoom = new Room("You are in a large, brightly lit hall.", new ArrayList<>(),
                 new ArrayList<>(List.of(ogre, merchant)));
         Player player = new Player("Hero", 100, 10);
+        player.addItem(new ElixirItem());
         Scanner scanner = new Scanner(System.in);
         player.setCurrentRoom(initialRoom);
 

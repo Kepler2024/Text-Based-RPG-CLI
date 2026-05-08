@@ -14,5 +14,5 @@
 - [x] There are "attack" and "attackEnemy", totally 2 attacking methods in Player class, one is with multilyer and one is with shield, the latter is not used at all, should be combined. --Player, Enemy.interact()
 
 - Inventory:
-- [ ] When using Elixir, the orders of the instruction are incorrect, should "Use" first and then Heal.
-- [ ] When using Elixir, there are duplicate instructions informing the healed HP.
+- [x] When using Elixir, the orders of the instruction are incorrect, should "Use" first and then Heal.
+- [x] When using Elixir, there are duplicate instructions informing the healed HP.

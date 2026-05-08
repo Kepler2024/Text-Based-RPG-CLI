@@ -7,11 +7,17 @@ import java.util.Scanner;
  * Handles combat between a player and an enemy.
  */
 public class Battle {
-    /** The player involved in the battle. */
+    /**
+     * The player involved in the battle.
+     */
     private final Player player;
-    /** The enemy involved in the battle. */
+    /**
+     * The enemy involved in the battle.
+     */
     private final Enemy enemy;
-    /** The scanner for reading user input. */
+    /**
+     * The scanner for reading user input.
+     */
     private final Scanner scanner;
 
     /**
@@ -53,13 +59,14 @@ public class Battle {
         if (!enemy.isAlive()) {
             player.getCurrentRoom().removeNPC(enemy);
 
+            System.out.println("You have defeated " + enemy.getName() + "!");
+
             // Replenish player's health after victory!
             player.heal(player.getMaxHealth());
 
             // Reward the player with an elixir for defeating the enemy!
             player.addItem(new ElixirItem());
 
-            System.out.println("You have defeated " + enemy.getName() + "!");
         }
 
         if (!player.isAlive()) {

@@ -166,7 +166,10 @@ public class Player implements Attackable {
      */
     public void heal(int amount) {
         health += amount;
-        System.out.println("You gained " + amount + " health!");
+
+        if (health > maxHealth) {
+            health = maxHealth;
+        }
     }
 
     /**

@@ -5,12 +5,16 @@ package nl.rug.oop.rpg;
  */
 
 public class ElixirItem extends Item {
+    /**
+     * The amount of health this elixir restores.
+     */
+    private final int healAmount = 1;
 
     /**
      * Constructs a new Elixir item.
      */
     public ElixirItem() {
-        super("Elixir", "Heals 1HP");
+        super("Elixir", "A mysterious elixir that restores a small amount of health when used.");
     }
 
     /**
@@ -19,8 +23,11 @@ public class ElixirItem extends Item {
      * @param player is the player object
      */
 
+    @Override
     public void use(Player player) {
-        player.heal(1);
-        System.out.println("You used an elixir!");
+        player.heal(healAmount);
+
+        System.out.println("You healed " + healAmount + " HP and feel refreshed!");
+        System.out.println("Your current health is: " + player.getHealth() + "/" + player.getMaxHealth());
     }
 }
