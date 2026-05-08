@@ -5,13 +5,21 @@ package nl.rug.oop.rpg;
  */
 public class NPC implements Inspectable, Interactable {
 
-    /** The display name of the NPC. */
+    /**
+     * The display name of the NPC.
+     */
     protected final String name;
-    /** A short textual description of the NPC. */
+    /**
+     * A short textual description of the NPC.
+     */
     private final String description;
-    /** The damage the NPC deals per attack. */
+    /**
+     * The damage the NPC deals per attack.
+     */
     protected int damage;
-    /** The current health of the NPC. */
+    /**
+     * The current health of the NPC.
+     */
     protected int health;
 
     /**

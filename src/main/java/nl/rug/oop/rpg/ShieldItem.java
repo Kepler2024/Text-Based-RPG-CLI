@@ -13,6 +13,7 @@ public class ShieldItem extends Item {
 
     /**
      * Lets the user use the shieled gained.
+     *
      * @param player the player that is using this item
      */
     @Override

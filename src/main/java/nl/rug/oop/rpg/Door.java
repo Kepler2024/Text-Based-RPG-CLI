@@ -4,9 +4,13 @@ package nl.rug.oop.rpg;
  * Represents a door connecting one room to another.
  */
 public class Door implements Inspectable, Interactable {
-    /** A short textual description of the door. */
+    /**
+     * A short textual description of the door.
+     */
     private String description;
-    /** The room this door leads to. */
+    /**
+     * The room this door leads to.
+     */
     private Room destination;
 
     /**
