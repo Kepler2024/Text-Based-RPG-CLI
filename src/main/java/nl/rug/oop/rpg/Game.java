@@ -158,9 +158,18 @@ public class Game {
         // hard = 1.25 damage
 
         switch (difficultyInput) {
-            case 0 -> Settings.setDifficultyMultiplier(0.75f);
-            case 1 -> Settings.setDifficultyMultiplier(1.0f);
-            case 2 -> Settings.setDifficultyMultiplier(1.25f);
+            case 0 -> {
+                Settings.setDifficultyMultiplier(0.75f);
+                System.out.println("You selected Easy mode.");
+            }
+            case 1 -> {
+                Settings.setDifficultyMultiplier(1.0f);
+                System.out.println("You selected Medium mode.");
+            }
+            case 2 -> {
+                Settings.setDifficultyMultiplier(1.25f);
+                System.out.println("You selected Hard mode.");
+            }
             default -> System.out.println("Invalid option, try again.");
         }
     }
@@ -180,9 +189,11 @@ public class Game {
 
         for (int i = 0; i < items.size(); i++) {
             System.out.println(" (" + i + ") " + items.get(i).getName());
+            System.out.print("     ");
+            items.get(i).inspect();
         }
 
-        System.out.println("Select item to use (-1 to cancel): ");
+        System.out.println("Select item to use (-1 to skip):");
         int choice = scanner.nextInt();
         scanner.nextLine();
 
@@ -193,8 +204,7 @@ public class Game {
         if (choice >= 0 && choice < items.size()) {
             Item selected = items.get(choice);
 
-            System.out.println("You selected: " + selected.getName());
-            selected.inspect();
+            System.out.println("You used: " + selected.getName());
             selected.use(player);
             items.remove(choice);
 
