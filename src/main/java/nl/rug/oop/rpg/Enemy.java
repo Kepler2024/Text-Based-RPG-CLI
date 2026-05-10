@@ -33,6 +33,11 @@ public class Enemy extends NPC implements Attackable {
         System.out.println(name + " has " + health + " health remaining.");
     }
 
+    @Override
+    public void inspect() {
+        System.out.println(this.getDescription());
+    }
+
     /**
      * Attacks the given target, dealing damage scaled by the difficulty multiplier.
      *
@@ -58,7 +63,6 @@ public class Enemy extends NPC implements Attackable {
     public boolean isAlive() {
         return health > 0;
     }
-
 
     /**
      * Runs the combat loop between this enemy and the given player.
