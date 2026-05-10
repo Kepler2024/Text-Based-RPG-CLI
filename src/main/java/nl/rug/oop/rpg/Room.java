@@ -2,6 +2,8 @@ package nl.rug.oop.rpg;
 
 import java.util.ArrayList;
 
+import nl.rug.oop.rpg.Door.Door;
+
 /**
  * Represents a room in the game world that may contain doors and NPCs.
  */

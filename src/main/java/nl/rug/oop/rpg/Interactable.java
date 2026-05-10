@@ -3,7 +3,7 @@ package nl.rug.oop.rpg;
 /**
  * Marks an object the player can interact with in the game world.
  */
-interface Interactable {
+public interface Interactable {
 
     /**
      * Performs this object's interaction with the given player.

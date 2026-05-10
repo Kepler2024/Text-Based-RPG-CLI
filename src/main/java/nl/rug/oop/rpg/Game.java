@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
+import nl.rug.oop.rpg.Door.Door;
+
 /**
  * Manages the main game loop and all player interactions.
  */

@@ -1,4 +1,9 @@
-package nl.rug.oop.rpg;
+package nl.rug.oop.rpg.Door;
+
+import nl.rug.oop.rpg.Inspectable;
+import nl.rug.oop.rpg.Interactable;
+import nl.rug.oop.rpg.Player;
+import nl.rug.oop.rpg.Room;
 
 /**
  * Represents a door connecting one room to another.
@@ -11,7 +16,7 @@ public class Door implements Inspectable, Interactable {
     /**
      * The room this door leads to.
      */
-    private Room destination;
+    protected Room destination;
 
     /**
      * Constructs a new Door with the given description.
