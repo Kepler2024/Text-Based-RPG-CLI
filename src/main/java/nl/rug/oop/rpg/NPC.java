@@ -75,7 +75,6 @@ public abstract class NPC implements Inspectable, Interactable {
      */
     @Override
     public void interact(Player player) {
-        System.out.println("NPC says Hello");
         if (quest != null) {
             player.addQuest(quest);
             quest = null; // A quest can only be granted once
