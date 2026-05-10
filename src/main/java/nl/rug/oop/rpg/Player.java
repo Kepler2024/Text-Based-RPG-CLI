@@ -27,8 +27,7 @@ public class Player implements Attackable {
      * Returns the maximum health of the player.
      *
      */
-    @Getter
-    private final int maxHealth;
+    private int maxHealth;
     /**
      * The room the player is currently in.
      * -- SETTER --
@@ -85,6 +84,23 @@ public class Player implements Attackable {
     @Override
     public int getHealth() {
         return health;
+    }
+
+    public void setHealth(int health) {
+        this.health = health;
+    }
+
+    /**
+     * Returns the maximum health of the player.
+     *
+     * @return the player's maximum health
+     */
+    public int getMaxHealth() {
+        return maxHealth;
+    }
+
+    public void setMaxHealth(int maxHealth) {
+        this.maxHealth = maxHealth;
     }
 
     /**
