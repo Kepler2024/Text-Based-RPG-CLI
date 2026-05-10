@@ -1,8 +1,19 @@
 package nl.rug.oop.rpg;
 
+/**
+ * A statue that increases the player's attack damage when interacted with.
+ */
 public class RedStatue extends Statue {
-    public RedStatue(String Name, String Description, int Health, int Damage) {
-        super(Name, Description, Health, Damage);
+    /**
+     * Constructs a new RedStatue with the given name, description, health, and damage.
+     *
+     * @param name        the name of the statue
+     * @param description a short description of the statue
+     * @param health      the starting health of the statue
+     * @param damage      the damage the statue deals per attack
+     */
+    public RedStatue(String name, String description, int health, int damage) {
+        super(name, description, health, damage);
     }
 
     @Override

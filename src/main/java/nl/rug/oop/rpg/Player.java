@@ -86,6 +86,11 @@ public class Player implements Attackable {
         return health;
     }
 
+    /**
+     * Sets the player's current health.
+     *
+     * @param health the new health value
+     */
     public void setHealth(int health) {
         this.health = health;
     }
@@ -99,6 +104,11 @@ public class Player implements Attackable {
         return maxHealth;
     }
 
+    /**
+     * Sets the player's maximum health.
+     *
+     * @param maxHealth the new maximum health value
+     */
     public void setMaxHealth(int maxHealth) {
         this.maxHealth = maxHealth;
     }
@@ -113,6 +123,11 @@ public class Player implements Attackable {
         return damage;
     }
 
+    /**
+     * Sets the player's damage value.
+     *
+     * @param damage the new damage value
+     */
     public void setDamage(int damage) {
         this.damage = damage;
     }
