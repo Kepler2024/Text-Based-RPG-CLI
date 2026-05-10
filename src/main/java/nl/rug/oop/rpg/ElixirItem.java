@@ -8,7 +8,7 @@ public class ElixirItem extends Item {
     /**
      * The amount of health this elixir restores.
      */
-    private final int healAmount = 1;
+    private final int healAmount = 20;
 
     /**
      * Constructs a new Elixir item.

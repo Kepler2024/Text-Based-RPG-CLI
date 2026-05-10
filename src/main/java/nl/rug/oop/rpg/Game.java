@@ -58,6 +58,7 @@ public class Game {
         System.out.println(" (2) Look for company");
         System.out.println(" (3) Change difficulty");
         System.out.println(" (4) Check Inventory");
+        System.out.println(" (5) Check Quests");
     }
 
     /**
@@ -76,6 +77,8 @@ public class Game {
             case 3 -> handleDifficulty();
 
             case 4 -> handleItems();
+
+            case 5-> handleQuests();
 
             default -> System.out.println("Invalid option, try again.");
         }
@@ -214,6 +217,27 @@ public class Game {
             System.out.println("Invalid choice");
         }
 
+    }
+
+    /**
+     * Displays the player's quests and their completion status.
+     */
+    private void handleQuests() {
+        ArrayList<Quest> quests = player.getQuests();
+
+        // if the player has no quests, inform them and stop
+        if (quests.isEmpty()) {
+            System.out.println("You have no quests.");
+            return;
+        }
+        System.out.println("Quests:");
+        for (int i = 0; i < quests.size(); i++) {
+            Quest quest = quests.get(i);
+            // check completion status and display accordingly
+            String status = quest.isCompleted(player) ? "[COMPLETED]" : "[IN PROGRESS]";
+            System.out.println(" (" + i + ") " + quest.getName() + " " + status);
+            System.out.println("     " + quest.getDescription());
+        }
     }
 
 }

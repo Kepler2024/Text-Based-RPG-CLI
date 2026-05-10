@@ -1,5 +1,8 @@
 package nl.rug.oop.rpg;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 
 /**
@@ -8,7 +11,11 @@ import java.util.ArrayList;
 public class Player implements Attackable {
     /**
      * The display name of the player.
+     * -- GETTER --
+     * Returns the name of the player.
+     *
      */
+    @Getter
     private final String name;
     /**
      * The base damage the player deals per attack.
@@ -16,11 +23,24 @@ public class Player implements Attackable {
     private final int damage;
     /**
      * The maximum health of the player.
+     * -- GETTER --
+     * Returns the maximum health of the player.
+     *
      */
+    @Getter
     private final int maxHealth;
     /**
      * The room the player is currently in.
+     * -- SETTER --
+     * Sets the room the player is currently in.
+     * <p>
+     * <p>
+     * -- GETTER --
+     * Returns the room the player is currently in.
+     *
      */
+    @Getter
+    @Setter
     private Room currentRoom;
     /**
      * The current health of the player.
@@ -29,11 +49,19 @@ public class Player implements Attackable {
     /**
      * The items the player is carrying.
      */
+    @Getter
     private ArrayList<Item> inventory = new ArrayList<>();
     /**
      * Whether the player has an active shield blocking the next hit.
      */
     private boolean shieldActive = false;
+
+    /**
+     * -- GETTER --
+     * Returns the quests the player need to complete.
+     */
+    @Getter
+    private ArrayList<Quest> quests = new ArrayList<>();
 
     /**
      * Constructs a new Player with the given name, health, and damage.
@@ -50,33 +78,6 @@ public class Player implements Attackable {
     }
 
     /**
-     * Returns the name of the player.
-     *
-     * @return the player's name
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * Returns the room the player is currently in.
-     *
-     * @return the player's current room
-     */
-    public Room getCurrentRoom() {
-        return currentRoom;
-    }
-
-    /**
-     * Sets the room the player is currently in.
-     *
-     * @param room the room to move the player to
-     */
-    public void setCurrentRoom(Room room) {
-        this.currentRoom = room;
-    }
-
-    /**
      * Returns the current health of the player.
      *
      * @return the player's current health
@@ -84,15 +85,6 @@ public class Player implements Attackable {
     @Override
     public int getHealth() {
         return health;
-    }
-
-    /**
-     * Returns the maximum health of the player.
-     *
-     * @return the player's maximum health
-     */
-    public int getMaxHealth() {
-        return maxHealth;
     }
 
     /**
@@ -209,12 +201,12 @@ public class Player implements Attackable {
     }
 
     /**
-     * Returns the player's inventory.
+     * Adds a quest to the player's quest list.
      *
-     * @return the list of items in the player's inventory
+     * @param quest the quest to add
      */
-    public ArrayList<Item> getInventory() {
-        return inventory;
+    public void addQuest(Quest quest) {
+        quests.add(quest);
+        System.out.println("New quest added: " + quest.getName());
     }
-
 }

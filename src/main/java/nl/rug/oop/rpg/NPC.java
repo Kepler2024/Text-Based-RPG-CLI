@@ -1,5 +1,7 @@
 package nl.rug.oop.rpg;
 
+import lombok.Setter;
+
 /**
  * Represents a non-player character that lives in a room.
  */
@@ -21,6 +23,15 @@ public class NPC implements Inspectable, Interactable {
      * The current health of the NPC.
      */
     protected int health;
+    /**
+     * A Quest given to the player
+     * -- SETTER --
+     *  Sets the quest this NPC will grant to the player on interaction.
+     *
+     * @param quest the quest to assign to this NPC
+     */
+    @Setter
+    private Quest quest;
 
     /**
      * Constructs a new NPC with the given name, description, health, and damage.
@@ -33,8 +44,9 @@ public class NPC implements Inspectable, Interactable {
     public NPC(String name, String description, int health, int damage) {
         this.name = name;
         this.description = description;
-        this.damage = damage;
         this.health = health;
+        this.damage = damage;
+
     }
 
     /**
@@ -63,6 +75,10 @@ public class NPC implements Inspectable, Interactable {
     @Override
     public void interact(Player player) {
         System.out.println("NPC says Hello");
+        if (quest != null) {
+            player.addQuest(quest);
+            quest = null; // A quest can only be granted once
+        }
     }
 
     /**
@@ -93,3 +109,4 @@ public class NPC implements Inspectable, Interactable {
     }
 
 }
+
