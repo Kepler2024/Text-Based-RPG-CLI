@@ -59,11 +59,12 @@ public abstract class NPC implements Inspectable, Interactable {
     }
 
     /**
+     * <<<<<<< HEAD
      * Prints the description of the NPC.
      */
     @Override
     public void inspect() {
-        System.out.println(getNPCDescription());
+        System.out.println(getDescription());
     }
 
     /**
@@ -82,6 +83,8 @@ public abstract class NPC implements Inspectable, Interactable {
     }
 
     /**
+     * =======
+     * >>>>>>> e454c5c (refactor: remove and readd ins and int function)
      * Returns the damage value of the NPC.
      *
      * @return the NPC's damage
@@ -104,7 +107,7 @@ public abstract class NPC implements Inspectable, Interactable {
      *
      * @return the NPC's description
      */
-    public String getNPCDescription() {
+    public String getDescription() {
         return description;
     }
 
