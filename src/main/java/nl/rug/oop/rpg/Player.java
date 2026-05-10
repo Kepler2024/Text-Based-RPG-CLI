@@ -20,15 +20,14 @@ public class Player implements Attackable {
     /**
      * The base damage the player deals per attack.
      */
-    private final int damage;
+    private int damage;
     /**
      * The maximum health of the player.
      * -- GETTER --
      * Returns the maximum health of the player.
      *
      */
-    @Getter
-    private final int maxHealth;
+    private int maxHealth;
     /**
      * The room the player is currently in.
      * -- SETTER --
@@ -88,6 +87,33 @@ public class Player implements Attackable {
     }
 
     /**
+     * Sets the player's current health.
+     *
+     * @param health the new health value
+     */
+    public void setHealth(int health) {
+        this.health = health;
+    }
+
+    /**
+     * Returns the maximum health of the player.
+     *
+     * @return the player's maximum health
+     */
+    public int getMaxHealth() {
+        return maxHealth;
+    }
+
+    /**
+     * Sets the player's maximum health.
+     *
+     * @param maxHealth the new maximum health value
+     */
+    public void setMaxHealth(int maxHealth) {
+        this.maxHealth = maxHealth;
+    }
+
+    /**
      * Returns the damage value of the player.
      *
      * @return the player's damage
@@ -95,6 +121,15 @@ public class Player implements Attackable {
     @Override
     public int getDamage() {
         return damage;
+    }
+
+    /**
+     * Sets the player's damage value.
+     *
+     * @param damage the new damage value
+     */
+    public void setDamage(int damage) {
+        this.damage = damage;
     }
 
     /**

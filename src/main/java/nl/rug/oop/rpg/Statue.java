@@ -1,0 +1,35 @@
+package nl.rug.oop.rpg;
+
+/**
+ * Abstract base class for statues that bestow an effect on the player when interacted with.
+ */
+public abstract class Statue extends NPC {
+    /**
+     * Constructs a new Statue with the given name, description, health, and damage.
+     *
+     * @param name        the name of the statue
+     * @param description a short description of the statue
+     * @param health      the starting health of the statue
+     * @param damage      the damage the statue deals per attack
+     */
+    public Statue(String name, String description, int health, int damage) {
+        super(name, description, health, damage);
+    }
+
+    /**
+     * Applies this statue's specific effect to the given player.
+     *
+     * @param player the player receiving the effect
+     */
+    public abstract void applyEffect(Player player);
+
+    /**
+     * Triggers the statue's effect on the given player.
+     *
+     * @param player the player interacting with the statue
+     */
+    public void interact(Player player) {
+        System.out.println("You touched the statue and felt a mysterious force.");
+        applyEffect(player);
+    }
+}

@@ -5,7 +5,7 @@ import lombok.Setter;
 /**
  * Represents a non-player character that lives in a room.
  */
-public class NPC implements Inspectable, Interactable {
+public abstract class NPC implements Inspectable, Interactable {
 
     /**
      * The display name of the NPC.
@@ -26,7 +26,7 @@ public class NPC implements Inspectable, Interactable {
     /**
      * A Quest given to the player
      * -- SETTER --
-     *  Sets the quest this NPC will grant to the player on interaction.
+     * Sets the quest this NPC will grant to the player on interaction.
      *
      * @param quest the quest to assign to this NPC
      */
@@ -59,11 +59,12 @@ public class NPC implements Inspectable, Interactable {
     }
 
     /**
+     * <<<<<<< HEAD
      * Prints the description of the NPC.
      */
     @Override
     public void inspect() {
-        System.out.println(getNPCDescription());
+        System.out.println(getDescription());
     }
 
     /**
@@ -82,6 +83,8 @@ public class NPC implements Inspectable, Interactable {
     }
 
     /**
+     * =======
+     * >>>>>>> e454c5c (refactor: remove and readd ins and int function)
      * Returns the damage value of the NPC.
      *
      * @return the NPC's damage
@@ -104,9 +107,8 @@ public class NPC implements Inspectable, Interactable {
      *
      * @return the NPC's description
      */
-    public String getNPCDescription() {
+    public String getDescription() {
         return description;
     }
 
 }
-
