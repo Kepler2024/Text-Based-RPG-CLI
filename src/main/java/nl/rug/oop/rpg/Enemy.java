@@ -40,7 +40,7 @@ public class Enemy extends NPC implements Attackable {
      */
     @Override
     public void attack(Attackable target) {
-        float totalMultiplier = Settings.getDifficultyMultiplier();
+        float totalMultiplier = Settings.getInstance().getDifficultyMultiplier();
 
         int finalDamage = (int) (damage * totalMultiplier);
 

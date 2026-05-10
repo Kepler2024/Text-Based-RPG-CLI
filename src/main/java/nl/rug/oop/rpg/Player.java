@@ -3,12 +3,14 @@ package nl.rug.oop.rpg;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
  * Represents the player character controlled by the user.
  */
-public class Player implements Attackable {
+public class Player implements Attackable, Serializable {
+    private static final long serialVersionUID = 42L;
     /**
      * The display name of the player.
      * -- GETTER --

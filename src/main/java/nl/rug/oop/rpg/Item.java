@@ -1,9 +1,12 @@
 package nl.rug.oop.rpg;
 
+import java.io.Serializable;
+
 /**
  * Base class for items the player can carry and use.
  */
-public abstract class Item implements Inspectable {
+public abstract class Item implements Inspectable, Serializable {
+    private static final long serialVersionUID = 42L;
     /**
      * A short textual description of the item.
      */

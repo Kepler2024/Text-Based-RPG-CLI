@@ -1,11 +1,15 @@
 package nl.rug.oop.rpg;
 
+import java.io.Serializable;
+
 import lombok.Setter;
 
 /**
  * Represents a non-player character that lives in a room.
  */
-public class NPC implements Inspectable, Interactable {
+public class NPC implements Inspectable, Interactable, Serializable {
+
+    private static final long serialVersionUID = 42L;
 
     /**
      * The display name of the NPC.
@@ -26,7 +30,7 @@ public class NPC implements Inspectable, Interactable {
     /**
      * A Quest given to the player
      * -- SETTER --
-     *  Sets the quest this NPC will grant to the player on interaction.
+     * Sets the quest this NPC will grant to the player on interaction.
      *
      * @param quest the quest to assign to this NPC
      */

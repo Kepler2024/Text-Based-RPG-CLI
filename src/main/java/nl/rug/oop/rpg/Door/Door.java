@@ -5,10 +5,13 @@ import nl.rug.oop.rpg.Interactable;
 import nl.rug.oop.rpg.Player;
 import nl.rug.oop.rpg.Room;
 
+import java.io.Serializable;
+
 /**
  * Represents a door connecting one room to another.
  */
-public class Door implements Inspectable, Interactable {
+public class Door implements Inspectable, Interactable, Serializable {
+    private static final long serialVersionUID = 42L;
     /**
      * A short textual description of the door.
      */

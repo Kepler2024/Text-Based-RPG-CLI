@@ -2,6 +2,7 @@ package nl.rug.oop.rpg;
 
 import java.util.ArrayList;
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
 import nl.rug.oop.rpg.Door.Door;
@@ -13,11 +14,16 @@ public class Game {
     /**
      * The player participating in this game.
      */
-    private final Player player;
+    private Player player;
     /**
      * The scanner used to read player input from the console.
      */
-    private final Scanner scanner;
+    private final Scanner scanner = new Scanner(System.in);
+
+    /**
+     * The game storage manager for saving and loading game state.
+     */
+    private final GameStorage gameStorage = new GameStorage();
 
     /**
      * Constructs a new game for the given player.
@@ -25,9 +31,22 @@ public class Game {
      * @param player  the player that will play this game
      * @param scanner the scanner used to read the player input
      */
-    public Game(Player player, Scanner scanner) {
-        this.player = player;
-        this.scanner = scanner;
+    public Game() {
+        this.player = new Player("Hero", 100, 10);
+
+        // We create the world and place the player in the starting room
+        this.createWorld();
+    }
+
+    private void createWorld() {
+        Enemy ogre = new Enemy("Gargoyle", "A pale dark flying entity", 75, 5);
+        NPC merchant = new NPC("Godwin", "A friendly merchant with a wide variety of goods.", 100, 0);
+
+        Room initialRoom = new Room("You are in a large, brightly lit hall.", new ArrayList<>(), new ArrayList<>(List.of(ogre, merchant)));
+
+        player.addItem(new ElixirItem());
+
+        player.setCurrentRoom(initialRoom);
     }
 
     /**
@@ -59,6 +78,8 @@ public class Game {
         System.out.println(" (3) Change difficulty");
         System.out.println(" (4) Check Inventory");
         System.out.println(" (5) Check Quests");
+        System.out.println(" (6) Load Game");
+        System.out.println(" (7) Save Game");
     }
 
     /**
@@ -78,11 +99,16 @@ public class Game {
 
             case 4 -> handleItems();
 
-            case 5-> handleQuests();
+            case 5 -> handleQuests();
+
+            case 6 -> handleLoadGame();
+
+            case 7 -> handleSaveGame();
 
             default -> System.out.println("Invalid option, try again.");
         }
     }
+
 
     /**
      * Prompts the player to select and walk through a door in the current room.
@@ -162,17 +188,19 @@ public class Game {
         // medium = 1.0 damage
         // hard = 1.25 damage
 
+        Settings settings = Settings.getInstance();
+
         switch (difficultyInput) {
             case 0 -> {
-                Settings.setDifficultyMultiplier(0.75f);
+                settings.setDifficultyMultiplier(0.75f);
                 System.out.println("You selected Easy mode.");
             }
             case 1 -> {
-                Settings.setDifficultyMultiplier(1.0f);
+                settings.setDifficultyMultiplier(1.0f);
                 System.out.println("You selected Medium mode.");
             }
             case 2 -> {
-                Settings.setDifficultyMultiplier(1.25f);
+                settings.setDifficultyMultiplier(1.25f);
                 System.out.println("You selected Hard mode.");
             }
             default -> System.out.println("Invalid option, try again.");
@@ -216,6 +244,51 @@ public class Game {
         } else {
             System.out.println("Invalid choice");
         }
+    }
+
+
+    public void setWorld(Player newPlayer, Room newCurrentRoom) {
+        player = newPlayer;
+        player.setCurrentRoom(newCurrentRoom);
+    }
+
+    public void setSettings(Settings settings) {
+        Settings.getInstance().setDifficultyMultiplier(settings.getDifficultyMultiplier());
+    }
+
+    private void handleLoadGame() {
+        System.out.println("Load/Save not implemented yet.");
+
+        // Show available saves
+        List<String> saves = gameStorage.listSaves();
+
+        if (saves.isEmpty()) {
+            System.out.println("No saves found.");
+            return;
+        }
+
+        System.out.println("Available saves:");
+        for (int i = 0; i < saves.size(); i++) {
+            System.out.println(" (" + i + ") " + saves.get(i));
+        }
+
+        System.out.println("Select save to load:");
+        int choice = scanner.nextInt();
+        if (choice < 0 || choice >= saves.size()) {
+            System.out.println("Invalid choice.");
+            return;
+        }
+
+        gameStorage.loadGame(this, saves.get(choice));
+    }
+
+    private void handleSaveGame() {
+        System.out.println("Load/Save not implemented yet.");
+
+        System.out.println("Enter a name for the save:");
+        String saveName = scanner.next();
+
+        gameStorage.saveGame(saveName, player, player.getCurrentRoom(), Settings.getInstance());
 
     }
 

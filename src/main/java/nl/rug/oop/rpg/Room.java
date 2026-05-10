@@ -1,5 +1,6 @@
 package nl.rug.oop.rpg;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import nl.rug.oop.rpg.Door.Door;
@@ -7,7 +8,8 @@ import nl.rug.oop.rpg.Door.Door;
 /**
  * Represents a room in the game world that may contain doors and NPCs.
  */
-public class Room implements Inspectable {
+public class Room implements Inspectable, Serializable {
+    private static final long serialVersionUID = 42L;
     /**
      * A short textual description of the room.
      */
