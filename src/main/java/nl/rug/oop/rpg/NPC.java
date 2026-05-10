@@ -63,11 +63,12 @@ public class NPC implements Inspectable, Interactable, Serializable {
     }
 
     /**
+     * <<<<<<< HEAD
      * Prints the description of the NPC.
      */
     @Override
     public void inspect() {
-        System.out.println(getNPCDescription());
+        System.out.println(getDescription());
     }
 
     /**
@@ -86,6 +87,8 @@ public class NPC implements Inspectable, Interactable, Serializable {
     }
 
     /**
+     * =======
+     * >>>>>>> e454c5c (refactor: remove and readd ins and int function)
      * Returns the damage value of the NPC.
      *
      * @return the NPC's damage
@@ -108,9 +111,8 @@ public class NPC implements Inspectable, Interactable, Serializable {
      *
      * @return the NPC's description
      */
-    public String getNPCDescription() {
+    public String getDescription() {
         return description;
     }
 
 }
-
