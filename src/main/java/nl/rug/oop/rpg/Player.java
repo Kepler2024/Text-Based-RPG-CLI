@@ -20,7 +20,7 @@ public class Player implements Attackable {
     /**
      * The base damage the player deals per attack.
      */
-    private final int damage;
+    private int damage;
     /**
      * The maximum health of the player.
      * -- GETTER --
@@ -111,6 +111,10 @@ public class Player implements Attackable {
     @Override
     public int getDamage() {
         return damage;
+    }
+
+    public void setDamage(int damage) {
+        this.damage = damage;
     }
 
     /**
