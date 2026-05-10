@@ -78,8 +78,10 @@ public class Game {
         System.out.println(" (3) Change difficulty");
         System.out.println(" (4) Check Inventory");
         System.out.println(" (5) Check Quests");
-        System.out.println(" (6) Load Game");
-        System.out.println(" (7) Save Game");
+        System.out.println(" (6) Quicksave");
+        System.out.println(" (7) Quickload");
+        System.out.println(" (8) Load Game");
+        System.out.println(" (9) Save Game");
     }
 
     /**
