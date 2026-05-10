@@ -5,7 +5,7 @@ import lombok.Setter;
 /**
  * Represents a non-player character that lives in a room.
  */
-public class NPC implements Inspectable, Interactable {
+public abstract class NPC implements Inspectable, Interactable {
 
     /**
      * The display name of the NPC.
@@ -26,7 +26,7 @@ public class NPC implements Inspectable, Interactable {
     /**
      * A Quest given to the player
      * -- SETTER --
-     *  Sets the quest this NPC will grant to the player on interaction.
+     * Sets the quest this NPC will grant to the player on interaction.
      *
      * @param quest the quest to assign to this NPC
      */
@@ -109,4 +109,3 @@ public class NPC implements Inspectable, Interactable {
     }
 
 }
-
