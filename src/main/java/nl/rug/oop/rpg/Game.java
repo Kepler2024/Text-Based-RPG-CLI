@@ -2,6 +2,7 @@ package nl.rug.oop.rpg;
 
 import java.util.ArrayList;
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
 import nl.rug.oop.rpg.Door.Door;
@@ -10,32 +11,52 @@ import nl.rug.oop.rpg.Door.Door;
  * Manages the main game loop and all player interactions.
  */
 public class Game {
-    /**
-     * The player participating in this game.
-     */
-    private final Player player;
-    /**
-     * The scanner used to read player input from the console.
-     */
-    private final Scanner scanner;
+
+    /** The player participating in this game. */
+    private Player player;
+
+    /** Scanner used to read console input. */
+    private final Scanner scanner = new Scanner(System.in);
+
+    /** Storage manager used for saving and loading. */
+    private final GameStorage gameStorage = new GameStorage();
 
     /**
-     * Constructs a new game for the given player.
-     *
-     * @param player  the player that will play this game
-     * @param scanner the scanner used to read the player input
+     * Constructs a new Game and initialises the world.
      */
-    public Game(Player player, Scanner scanner) {
-        this.player = player;
-        this.scanner = scanner;
+    public Game() {
+        player = new Player("Hero", 100, 10);
+        createWorld();
+    }
+
+    /**
+     * Creates the game world with rooms, NPCs, and enemies.
+     */
+    private void createWorld() {
+        Enemy ogre = new Enemy("Gargoyle", "A pale dark flying entity", 75, 5);
+        NPC merchant = new NPC(
+                "Godwin",
+                "A friendly merchant with a wide variety of goods.",
+                100,
+                0
+        );
+
+        Room initialRoom = new Room(
+                "You are in a large, brightly lit hall.",
+                new ArrayList<>(),
+                new ArrayList<>(List.of(ogre, merchant))
+        );
+
+        player.setCurrentRoom(initialRoom);
     }
 
     /**
      * Runs the main game loop until the player dies.
      */
     public void start() {
-        while (player.isAlive()) { // We keep looping as long as the player is alive
+        while (player.isAlive()) {
             printMenu();
+
             try {
                 int input = scanner.nextInt();
                 scanner.nextLine();
@@ -45,12 +66,11 @@ public class Game {
                 scanner.nextLine();
             }
         }
+
         System.out.println("Game over!");
     }
 
-    /**
-     * Prints the main interaction menu.
-     */
+    /** Prints the main interaction menu. */
     private void printMenu() {
         System.out.println("What do you want to do?");
         System.out.println(" (0) Look around");
@@ -59,34 +79,34 @@ public class Game {
         System.out.println(" (3) Change difficulty");
         System.out.println(" (4) Check Inventory");
         System.out.println(" (5) Check Quests");
+        System.out.println(" (6) Quicksave");
+        System.out.println(" (7) Quickload");
+        System.out.println(" (8) Save Game");
+        System.out.println(" (9) Load Game");
     }
 
     /**
      * Sends the player's menu choice to the correct handler.
      *
-     * @param input the menu option chosen by the player
+     * @param input menu option chosen
      */
     private void handleInput(int input) {
         switch (input) {
             case 0 -> player.getCurrentRoom().inspect();
-
             case 1 -> handleDoors();
-
             case 2 -> handleNPCs();
-
             case 3 -> handleDifficulty();
-
             case 4 -> handleItems();
-
-            case 5-> handleQuests();
-
+            case 5 -> handleQuests();
+            case 6 -> handleQuickSave();
+            case 7 -> handleQuickLoad();
+            case 8 -> handleSaveGame();
+            case 9 -> handleLoadGame();
             default -> System.out.println("Invalid option, try again.");
         }
     }
 
-    /**
-     * Prompts the player to select and walk through a door in the current room.
-     */
+    /** Handles door interaction. */
     private void handleDoors() {
         System.out.println("You look if there is a door");
 
@@ -117,14 +137,12 @@ public class Game {
         }
     }
 
-    /**
-     * Prompts the player to select and interact with an NPC in the current room.
-     */
+    /** Handles NPC interaction. */
     private void handleNPCs() {
-        System.out.println("You look if there’s someone here.");
+        System.out.println("You look if there's someone here.");
 
-        // copy the list so that removing an NPC mid-combat doesn't cause issues
-        ArrayList<NPC> npcs = new ArrayList<>(player.getCurrentRoom().getNPCs());
+        ArrayList<NPC> npcs =
+                new ArrayList<>(player.getCurrentRoom().getNPCs());
 
         if (npcs.isEmpty()) {
             System.out.println("There is no one here.");
@@ -132,7 +150,6 @@ public class Game {
         }
 
         System.out.println("You see:");
-
         for (int i = 0; i < npcs.size(); i++) {
             System.out.print("(" + i + ") ");
             npcs.get(i).inspect();
@@ -146,9 +163,7 @@ public class Game {
         }
     }
 
-    /**
-     * Prompts a player to select difficulty level and applies it.
-     */
+    /** Handles difficulty selection. */
     private void handleDifficulty() {
         System.out.println("Difficulty options:");
         System.out.println(" (0) Easy");
@@ -156,32 +171,26 @@ public class Game {
         System.out.println(" (2) Hard");
 
         int difficultyInput = scanner.nextInt();
-
-        // Difficulty multiplier changes enemy damage dealt to a player:
-        // easy = 0.75 damage
-        // medium = 1.0 damage
-        // hard = 1.25 damage
+        Settings settings = Settings.getInstance();
 
         switch (difficultyInput) {
             case 0 -> {
-                Settings.setDifficultyMultiplier(0.75f);
+                settings.setDifficultyMultiplier(0.75f);
                 System.out.println("You selected Easy mode.");
             }
             case 1 -> {
-                Settings.setDifficultyMultiplier(1.0f);
+                settings.setDifficultyMultiplier(1.0f);
                 System.out.println("You selected Medium mode.");
             }
             case 2 -> {
-                Settings.setDifficultyMultiplier(1.25f);
+                settings.setDifficultyMultiplier(1.25f);
                 System.out.println("You selected Hard mode.");
             }
             default -> System.out.println("Invalid option, try again.");
         }
     }
 
-    /**
-     * Displays the player's inventory and allows him to use an item.
-     */
+    /** Handles inventory interaction. */
     private void handleItems() {
         ArrayList<Item> items = player.getInventory();
 
@@ -191,7 +200,6 @@ public class Game {
         }
 
         System.out.println("Inventory:");
-
         for (int i = 0; i < items.size(); i++) {
             System.out.println(" (" + i + ") " + items.get(i).getName());
             System.out.print("     ");
@@ -208,36 +216,112 @@ public class Game {
 
         if (choice >= 0 && choice < items.size()) {
             Item selected = items.get(choice);
-
             System.out.println("You used: " + selected.getName());
             selected.use(player);
             items.remove(choice);
-
         } else {
             System.out.println("Invalid choice");
         }
-
     }
 
-    /**
-     * Displays the player's quests and their completion status.
-     */
+    /** Displays quests. */
     private void handleQuests() {
         ArrayList<Quest> quests = player.getQuests();
 
-        // if the player has no quests, inform them and stop
         if (quests.isEmpty()) {
             System.out.println("You have no quests.");
             return;
         }
+
         System.out.println("Quests:");
         for (int i = 0; i < quests.size(); i++) {
             Quest quest = quests.get(i);
-            // check completion status and display accordingly
-            String status = quest.isCompleted(player) ? "[COMPLETED]" : "[IN PROGRESS]";
+            String status = quest.isCompleted(player)
+                    ? "[COMPLETED]"
+                    : "[IN PROGRESS]";
+
             System.out.println(" (" + i + ") " + quest.getName() + " " + status);
             System.out.println("     " + quest.getDescription());
         }
     }
 
+    /** Quicksaves the game. */
+    private void handleQuickSave() {
+        gameStorage.quicksave(player);
+    }
+
+    /** Quickloads the game. */
+    private void handleQuickLoad() {
+        Player loaded = gameStorage.quickLoad();
+        if (loaded != null) {
+            player = loaded;
+        }
+    }
+
+    /** Handles named save. */
+    private void handleSaveGame() {
+        System.out.println("Filename?");
+        String saveName = scanner.next();
+        scanner.nextLine();
+
+        String error = gameStorage.validateFilename(saveName);
+        if (error != null) {
+            System.err.println(error);
+            return;
+        }
+
+        gameStorage.saveGame(saveName, player);
+    }
+
+    /** Handles named load. */
+    private void handleLoadGame() {
+        List<String> saves = gameStorage.listSaves();
+
+        if (saves.isEmpty()) {
+            System.out.println("No saves found.");
+            return;
+        }
+
+        System.out.println("Which file? (-1 : none)");
+        for (int i = 0; i < saves.size(); i++) {
+            System.out.println(" (" + i + ") " + saves.get(i));
+        }
+
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+
+        if (choice == -1) {
+            return;
+        }
+
+        if (choice >= 0 && choice < saves.size()) {
+            String saveName = saves.get(choice).replace(".ser", "");
+            Player loaded = gameStorage.loadGame(saveName);
+            if (loaded != null) {
+                player = loaded;
+            }
+        } else {
+            System.out.println("Invalid choice.");
+        }
+    }
+
+    /**
+     * Restores the player and current room from a loaded game state.
+     *
+     * @param newPlayer the loaded player
+     * @param newCurrentRoom the loaded current room
+     */
+    public void setWorld(Player newPlayer, Room newCurrentRoom) {
+        player = newPlayer;
+        player.setCurrentRoom(newCurrentRoom);
+    }
+
+    /**
+     * Applies a loaded settings object to the current settings instance.
+     *
+     * @param settings the settings to restore
+     */
+    public void setSettings(Settings settings) {
+        Settings.getInstance().setDifficultyMultiplier(settings.getDifficultyMultiplier());
+    }
 }

@@ -1,9 +1,5 @@
 package nl.rug.oop.rpg;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
-
 /**
  * The main class. This is the starting point.
  */
@@ -14,17 +10,7 @@ public class Main {
      * @param args - command line arguments
      */
     public static void main(String[] args) {
-
-        Enemy ogre = new Enemy("Gargoyle", "A pale dark flying entity", 75, 5);
-
-        Room initialRoom = new Room("You are in a large, brightly lit hall.", new ArrayList<>(),
-                new ArrayList<>(List.of(ogre)));
-        Player player = new Player("Hero", 100, 10);
-        player.addItem(new ElixirItem());
-        Scanner scanner = new Scanner(System.in);
-        player.setCurrentRoom(initialRoom);
-
-        Game game = new Game(player, scanner);
+        Game game = new Game();
         game.start();
     }
 
