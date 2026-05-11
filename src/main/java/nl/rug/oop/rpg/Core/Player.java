@@ -1,7 +1,11 @@
-package nl.rug.oop.rpg;
+package nl.rug.oop.rpg.Core;
 
 import lombok.Getter;
 import lombok.Setter;
+import nl.rug.oop.rpg.Interface.Attackable;
+import nl.rug.oop.rpg.Item.Item;
+import nl.rug.oop.rpg.Item.ShieldItem;
+import nl.rug.oop.rpg.Quest.Quest;
 
 import java.io.Serializable;
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package nl.rug.oop.rpg;
+package nl.rug.oop.rpg.Core;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -32,13 +32,12 @@ public class GameStorage {
      * Saves the player to a file.
      *
      * @param saveName name of the save file
-     * @param player player to save
+     * @param player   player to save
      */
     public void saveGame(String saveName, Player player) {
         String path = SAVE_DIRECTORY + "/" + saveName + ".ser";
 
-        try (ObjectOutputStream oos =
-                     new ObjectOutputStream(new FileOutputStream(path))) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(path))) {
 
             oos.writeObject(player);
             System.out.println("Save successful.");
@@ -57,8 +56,7 @@ public class GameStorage {
     public Player loadGame(String saveName) {
         String path = SAVE_DIRECTORY + "/" + saveName + ".ser";
 
-        try (ObjectInputStream ois =
-                     new ObjectInputStream(new FileInputStream(path))) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(path))) {
 
             Player player = (Player) ois.readObject();
             System.out.println("Load successful.");

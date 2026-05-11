@@ -1,6 +1,6 @@
 package nl.rug.oop.rpg.Door;
 
-import nl.rug.oop.rpg.Player;
+import nl.rug.oop.rpg.Core.Player;
 
 /**
  * A door that harms the player when they interact with it.

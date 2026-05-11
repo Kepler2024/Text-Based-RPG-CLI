@@ -1,4 +1,4 @@
-package nl.rug.oop.rpg;
+package nl.rug.oop.rpg.Interface;
 
 /**
  * Marks an object the player can inspect to learn more about it.

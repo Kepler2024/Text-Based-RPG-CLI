@@ -1,8 +1,8 @@
 package nl.rug.oop.rpg.Door;
 
-import nl.rug.oop.rpg.Enemy;
-import nl.rug.oop.rpg.Player;
-import nl.rug.oop.rpg.Room;
+import nl.rug.oop.rpg.Core.Player;
+import nl.rug.oop.rpg.Core.Room;
+import nl.rug.oop.rpg.NPC.Enemy;
 
 /**
  * A door that is guarded by enemies.

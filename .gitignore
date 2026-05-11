@@ -48,4 +48,4 @@ local.properties
 *.log
 .markdownlint.json
 *.pdf
-savedfiles/
+savedgames/

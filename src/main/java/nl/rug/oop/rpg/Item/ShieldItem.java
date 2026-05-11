@@ -1,4 +1,6 @@
-package nl.rug.oop.rpg;
+package nl.rug.oop.rpg.Item;
+
+import nl.rug.oop.rpg.Core.Player;
 
 /**
  * A shield item that blocks the next incoming enemy attack.
