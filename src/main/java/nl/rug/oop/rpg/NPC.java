@@ -2,6 +2,7 @@ package nl.rug.oop.rpg;
 
 import java.io.Serializable;
 
+import lombok.Getter;
 import lombok.Setter;
 
 /**
@@ -13,19 +14,41 @@ public class NPC implements Inspectable, Interactable, Serializable {
 
     /**
      * The display name of the NPC.
+     * -- GETTER --
+     *  Returns the name of the NPC.
+     *
+     * @return the NPC's name
      */
+    @Getter
     protected final String name;
     /**
      * A short textual description of the NPC.
+     * -- GETTER --
+     *  Returns the description of the NPC.
+     *
+     * @return the NPC's description
      */
+    @Getter
     private final String description;
     /**
      * The damage the NPC deals per attack.
+     * -- GETTER --
+     *  =======
+     *  >>>>>>> e454c5c (refactor: remove and readd ins and int function)
+     *  Returns the damage value of the NPC.
+     *
+     * @return the NPC's damage
      */
+    @Getter
     protected int damage;
     /**
      * The current health of the NPC.
+     * -- GETTER --
+     *  Returns the current health of the NPC.
+     *
+     * @return the NPC's current health
      */
+    @Getter
     protected int health;
     /**
      * A Quest given to the player
@@ -54,15 +77,6 @@ public class NPC implements Inspectable, Interactable, Serializable {
     }
 
     /**
-     * Returns the name of the NPC.
-     *
-     * @return the NPC's name
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
      * <<<<<<< HEAD
      * Prints the description of the NPC.
      */
@@ -83,35 +97,6 @@ public class NPC implements Inspectable, Interactable, Serializable {
             player.addQuest(quest);
             quest = null; // A quest can only be granted once
         }
-    }
-
-    /**
-     * =======
-     * >>>>>>> e454c5c (refactor: remove and readd ins and int function)
-     * Returns the damage value of the NPC.
-     *
-     * @return the NPC's damage
-     */
-    public int getDamage() {
-        return damage;
-    }
-
-    /**
-     * Returns the current health of the NPC.
-     *
-     * @return the NPC's current health
-     */
-    public int getHealth() {
-        return health;
-    }
-
-    /**
-     * Returns the description of the NPC.
-     *
-     * @return the NPC's description
-     */
-    public String getDescription() {
-        return description;
     }
 
 }

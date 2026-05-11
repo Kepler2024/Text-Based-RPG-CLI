@@ -6,106 +6,128 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
-
+/**
+ * Handles saving and loading of game state.
+ */
 public class GameStorage {
+
+    /** Directory where save files are stored. */
+    private static final String SAVE_DIRECTORY = "savedgames";
+
+    /** Filename used for quicksave. */
+    private static final String QUICKSAVE_FILE = "quicksave";
+
+    /**
+     * Constructs a GameStorage and ensures the save directory exists.
+     */
     public GameStorage() {
-        // Create the storage directory if it doesn't exist
-        if (!new File("savedfiles").exists()) {
-            new File("savedfiles").mkdir();
-        }
+        new File(SAVE_DIRECTORY).mkdirs();
     }
 
-    private Object loadObject(String filename, String saveName) {
-        try {
-            FileInputStream fis = new FileInputStream("savedfiles/" + saveName + "/" + filename);
-            try (ObjectInputStream ois = new ObjectInputStream(fis)) {
-                return ois.readObject();
-            }
-        } catch (IOException | ClassNotFoundException e) {
-            System.out.println("Failed to load object from file: " + e.getMessage());
-            return null;
-        }
-    }
+    /**
+     * Saves the player to a file.
+     *
+     * @param saveName name of the save file
+     * @param player player to save
+     */
+    public void saveGame(String saveName, Player player) {
+        String path = SAVE_DIRECTORY + "/" + saveName + ".ser";
 
-    private void saveObject(Object o, String filename, String saveName) {
-        try {
-            FileOutputStream fos = new FileOutputStream("savedfiles/" + saveName + "/" + filename);
-            try (ObjectOutputStream oos = new ObjectOutputStream(fos)) {
-                oos.writeObject(o);
-            }
+        try (ObjectOutputStream oos =
+                     new ObjectOutputStream(new FileOutputStream(path))) {
+
+            oos.writeObject(player);
+            System.out.println("Save successful.");
+
         } catch (IOException e) {
-            System.out.println("Failed to save object to file: " + e.getMessage());
+            System.err.println("Failed to save game: " + e.getMessage());
         }
     }
 
-    public void printSaveFiles() {
-        File storageDir = new java.io.File("storage");
-        String[] files = storageDir.list();
-        if (files != null) {
-            System.out.println("Saved game files:");
-            for (String file : files) {
-                System.out.println("- " + file);
-            }
-        } else {
-            System.out.println("No saved game files found.");
+    /**
+     * Loads a player from a save file.
+     *
+     * @param saveName name of the save file
+     * @return loaded player or null if loading fails
+     */
+    public Player loadGame(String saveName) {
+        String path = SAVE_DIRECTORY + "/" + saveName + ".ser";
+
+        try (ObjectInputStream ois =
+                     new ObjectInputStream(new FileInputStream(path))) {
+
+            Player player = (Player) ois.readObject();
+            System.out.println("Load successful.");
+            return player;
+
+        } catch (java.io.FileNotFoundException e) {
+            System.err.println("Save file not found: " + path);
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println("Failed to load game: " + e.getMessage());
         }
+
+        return null;
     }
 
-    public void loadGame(Game game, String saveName) {
-
-        // Load player 
-        Player player = (Player) loadObject("player.dat", saveName);
-
-        // Load current room
-        Room currentRoom = (Room) loadObject("current_room.dat", saveName);
-
-        // Load settings
-        Settings settings = (Settings) loadObject("settings.dat", saveName);
-
-        if (player == null || currentRoom == null || settings == null) {
-            System.out.println("No saved game found.");
-            return;
-        }
-
-
-        game.setWorld(player, currentRoom);
-        game.setSettings(settings);
-
-
-        System.err.println("Game loaded successfully!");
+    /**
+     * Performs a quicksave.
+     *
+     * @param player player to save
+     */
+    public void quicksave(Player player) {
+        saveGame(QUICKSAVE_FILE, player);
     }
 
-    public void saveGame(String saveName, Player player, Room currentRoom, Settings settings) {
-        if (player == null || currentRoom == null || settings == null) {
-            System.out.println("Cannot save game: missing player, room, or settings.");
-            return;
-        }
-
-        // Create folder for this save if it doesn't exist
-        File saveDir = new java.io.File("savedfiles/" + saveName);
-
-        if (!saveDir.exists()) {
-            saveDir.mkdirs();
-        }
-
-        saveObject(player, "player.dat", saveName);
-        saveObject(currentRoom, "current_room.dat", saveName);
-        saveObject(settings, "settings.dat", saveName);
-
-        System.err.println("Game saved successfully!");
+    /**
+     * Performs a quickload.
+     *
+     * @return loaded player or null if loading fails
+     */
+    public Player quickLoad() {
+        return loadGame(QUICKSAVE_FILE);
     }
 
+    /**
+     * Validates a filename before saving.
+     *
+     * @param filename filename to validate
+     * @return error message if invalid, otherwise null
+     */
+    public String validateFilename(String filename) {
+        if (filename == null || filename.trim().isEmpty()) {
+            return "Filename cannot be empty.";
+        }
+
+        if (filename.length() > 50) {
+            return "Filename is too long (max 50 characters).";
+        }
+
+        File file = new File(SAVE_DIRECTORY + "/" + filename + ".ser");
+        if (file.exists()) {
+            return "A save file with that name already exists.";
+        }
+
+        return null;
+    }
+
+    /**
+     * Lists all save files.
+     *
+     * @return list of save filenames
+     */
     public List<String> listSaves() {
-        java.io.File storageDir = new java.io.File("savedfiles");
-        String[] files = storageDir.list();
-        if (files != null) {
-            return java.util.Arrays.asList(files);
-        } else {
-            return java.util.Collections.emptyList();
+        File storageDir = new File(SAVE_DIRECTORY);
+
+        String[] files = storageDir.list((dir, name) -> name.endsWith(".ser"));
+
+        if (files != null && files.length > 0) {
+            return Arrays.asList(files);
         }
+
+        return Collections.emptyList();
     }
-
-
 }

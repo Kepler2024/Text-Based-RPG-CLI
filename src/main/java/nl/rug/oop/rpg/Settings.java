@@ -3,23 +3,32 @@ package nl.rug.oop.rpg;
 import java.io.Serializable;
 
 /**
- * Holds global game settings such as the current difficulty multiplier.
+ * Holds global game settings such as the difficulty multiplier.
  */
-
 public class Settings implements Serializable {
+
     private static final long serialVersionUID = 42L;
 
-    /**
-     * Multiplier applied to attack damage based on the chosen difficulty.
-     */
-
+    /** Singleton instance of the Settings class. */
     private static final Settings INSTANCE = new Settings();
 
+    /**
+     * Multiplier applied to enemy damage.
+     * 1.0 = normal, below 1.0 = easier, above 1.0 = harder.
+     */
     private float difficultyMultiplier = 1.0f;
 
+    /**
+     * Private constructor to prevent external instantiation.
+     */
     private Settings() {
     }
 
+    /**
+     * Returns the singleton Settings instance.
+     *
+     * @return settings instance
+     */
     public static Settings getInstance() {
         return INSTANCE;
     }
@@ -27,16 +36,16 @@ public class Settings implements Serializable {
     /**
      * Returns the current difficulty multiplier.
      *
-     * @return the active difficulty multiplier
+     * @return difficulty multiplier
      */
     public float getDifficultyMultiplier() {
         return difficultyMultiplier;
     }
 
     /**
-     * Sets the difficulty multiplier used to scale attack damage.
+     * Sets the difficulty multiplier.
      *
-     * @param value the new difficulty multiplier
+     * @param value new difficulty multiplier
      */
     public void setDifficultyMultiplier(float value) {
         difficultyMultiplier = value;
