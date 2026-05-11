@@ -5,21 +5,33 @@ import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
+import nl.rug.oop.rpg.Core.GameStorage;
+import nl.rug.oop.rpg.Core.Player;
+import nl.rug.oop.rpg.Core.Room;
+import nl.rug.oop.rpg.Core.Settings;
+import nl.rug.oop.rpg.Core.WorldBuilder;
 import nl.rug.oop.rpg.Door.Door;
+import nl.rug.oop.rpg.Item.Item;
+import nl.rug.oop.rpg.NPC.NPC;
+import nl.rug.oop.rpg.Quest.Quest;
 
 /**
  * Manages the main game loop and all player interactions.
  */
 public class Game {
 
-    /** The player participating in this game. */
-    private Player player;
-
-    /** Scanner used to read console input. */
+    /**
+     * Scanner used to read console input.
+     */
     private final Scanner scanner = new Scanner(System.in);
-
-    /** Storage manager used for saving and loading. */
+    /**
+     * Storage manager used for saving and loading.
+     */
     private final GameStorage gameStorage = new GameStorage();
+    /**
+     * The player participating in this game.
+     */
+    private Player player;
 
     /**
      * Constructs a new Game and initialises the world.
@@ -33,30 +45,22 @@ public class Game {
      * Creates the game world with rooms, NPCs, and enemies.
      */
     private void createWorld() {
-        Enemy ogre = new Enemy("Gargoyle", "A pale dark flying entity", 75, 5);
-        NPC merchant = new NPC(
-                "Godwin",
-                "A friendly merchant with a wide variety of goods.",
-                100,
-                0
-        );
-
-        Room initialRoom = new Room(
-                "You are in a large, brightly lit hall.",
-                new ArrayList<>(),
-                new ArrayList<>(List.of(ogre, merchant))
-        );
-
-        player.setCurrentRoom(initialRoom);
+        WorldBuilder builder = new WorldBuilder();
+        Room startingRoom = builder.build();
+        builder.getQuests().forEach(player::addQuest);
+        player.setCurrentRoom(startingRoom);
     }
 
     /**
      * Runs the main game loop until the player dies.
      */
     public void start() {
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            System.out.println("\nGame over! Goodbye!");
+        }));
+
         while (player.isAlive()) {
             printMenu();
-
             try {
                 int input = scanner.nextInt();
                 scanner.nextLine();
@@ -70,7 +74,9 @@ public class Game {
         System.out.println("Game over!");
     }
 
-    /** Prints the main interaction menu. */
+    /**
+     * Prints the main interaction menu.
+     */
     private void printMenu() {
         System.out.println("What do you want to do?");
         System.out.println(" (0) Look around");
@@ -83,6 +89,7 @@ public class Game {
         System.out.println(" (7) Quickload");
         System.out.println(" (8) Save Game");
         System.out.println(" (9) Load Game");
+        System.out.println(" (10) Quit Game");
     }
 
     /**
@@ -102,11 +109,16 @@ public class Game {
             case 7 -> handleQuickLoad();
             case 8 -> handleSaveGame();
             case 9 -> handleLoadGame();
+            case 10 -> {
+                System.exit(0);
+            }
             default -> System.out.println("Invalid option, try again.");
         }
     }
 
-    /** Handles door interaction. */
+    /**
+     * Handles door interaction.
+     */
     private void handleDoors() {
         System.out.println("You look if there is a door");
 
@@ -137,12 +149,13 @@ public class Game {
         }
     }
 
-    /** Handles NPC interaction. */
+    /**
+     * Handles NPC interaction.
+     */
     private void handleNPCs() {
         System.out.println("You look if there's someone here.");
 
-        ArrayList<NPC> npcs =
-                new ArrayList<>(player.getCurrentRoom().getNPCs());
+        ArrayList<NPC> npcs = new ArrayList<>(player.getCurrentRoom().getNPCs());
 
         if (npcs.isEmpty()) {
             System.out.println("There is no one here.");
@@ -163,7 +176,9 @@ public class Game {
         }
     }
 
-    /** Handles difficulty selection. */
+    /**
+     * Handles difficulty selection.
+     */
     private void handleDifficulty() {
         System.out.println("Difficulty options:");
         System.out.println(" (0) Easy");
@@ -190,7 +205,9 @@ public class Game {
         }
     }
 
-    /** Handles inventory interaction. */
+    /**
+     * Handles inventory interaction.
+     */
     private void handleItems() {
         ArrayList<Item> items = player.getInventory();
 
@@ -224,7 +241,9 @@ public class Game {
         }
     }
 
-    /** Displays quests. */
+    /**
+     * Displays quests.
+     */
     private void handleQuests() {
         ArrayList<Quest> quests = player.getQuests();
 
@@ -236,21 +255,23 @@ public class Game {
         System.out.println("Quests:");
         for (int i = 0; i < quests.size(); i++) {
             Quest quest = quests.get(i);
-            String status = quest.isCompleted(player)
-                    ? "[COMPLETED]"
-                    : "[IN PROGRESS]";
+            String status = quest.isCompleted(player) ? "[COMPLETED]" : "[IN PROGRESS]";
 
             System.out.println(" (" + i + ") " + quest.getName() + " " + status);
             System.out.println("     " + quest.getDescription());
         }
     }
 
-    /** Quicksaves the game. */
+    /**
+     * Quicksaves the game.
+     */
     private void handleQuickSave() {
         gameStorage.quicksave(player);
     }
 
-    /** Quickloads the game. */
+    /**
+     * Quickloads the game.
+     */
     private void handleQuickLoad() {
         Player loaded = gameStorage.quickLoad();
         if (loaded != null) {
@@ -258,7 +279,9 @@ public class Game {
         }
     }
 
-    /** Handles named save. */
+    /**
+     * Handles named save.
+     */
     private void handleSaveGame() {
         System.out.println("Filename?");
         String saveName = scanner.next();
@@ -273,7 +296,9 @@ public class Game {
         gameStorage.saveGame(saveName, player);
     }
 
-    /** Handles named load. */
+    /**
+     * Handles named load.
+     */
     private void handleLoadGame() {
         List<String> saves = gameStorage.listSaves();
 
@@ -308,7 +333,7 @@ public class Game {
     /**
      * Restores the player and current room from a loaded game state.
      *
-     * @param newPlayer the loaded player
+     * @param newPlayer      the loaded player
      * @param newCurrentRoom the loaded current room
      */
     public void setWorld(Player newPlayer, Room newCurrentRoom) {

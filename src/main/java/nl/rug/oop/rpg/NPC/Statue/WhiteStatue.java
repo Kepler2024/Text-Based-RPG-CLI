@@ -1,4 +1,6 @@
-package nl.rug.oop.rpg;
+package nl.rug.oop.rpg.NPC.Statue;
+
+import nl.rug.oop.rpg.Core.Player;
 
 /**
  * A statue that increases the player's maximum health when interacted with.

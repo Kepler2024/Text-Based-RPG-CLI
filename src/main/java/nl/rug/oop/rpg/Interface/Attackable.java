@@ -1,4 +1,4 @@
-package nl.rug.oop.rpg;
+package nl.rug.oop.rpg.Interface;
 
 /**
  * Marks an entity that can engage in combat: it can attack and be attacked.

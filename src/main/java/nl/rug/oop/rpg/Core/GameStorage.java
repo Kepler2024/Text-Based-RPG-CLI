@@ -1,11 +1,6 @@
-package nl.rug.oop.rpg;
+package nl.rug.oop.rpg.Core;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -15,10 +10,14 @@ import java.util.List;
  */
 public class GameStorage {
 
-    /** Directory where save files are stored. */
+    /**
+     * Directory where save files are stored.
+     */
     private static final String SAVE_DIRECTORY = "savedgames";
 
-    /** Filename used for quicksave. */
+    /**
+     * Filename used for quicksave.
+     */
     private static final String QUICKSAVE_FILE = "quicksave";
 
     /**
@@ -32,13 +31,12 @@ public class GameStorage {
      * Saves the player to a file.
      *
      * @param saveName name of the save file
-     * @param player player to save
+     * @param player   player to save
      */
     public void saveGame(String saveName, Player player) {
         String path = SAVE_DIRECTORY + "/" + saveName + ".ser";
 
-        try (ObjectOutputStream oos =
-                     new ObjectOutputStream(new FileOutputStream(path))) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(path))) {
 
             oos.writeObject(player);
             System.out.println("Save successful.");
@@ -57,8 +55,7 @@ public class GameStorage {
     public Player loadGame(String saveName) {
         String path = SAVE_DIRECTORY + "/" + saveName + ".ser";
 
-        try (ObjectInputStream ois =
-                     new ObjectInputStream(new FileInputStream(path))) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(path))) {
 
             Player player = (Player) ois.readObject();
             System.out.println("Load successful.");

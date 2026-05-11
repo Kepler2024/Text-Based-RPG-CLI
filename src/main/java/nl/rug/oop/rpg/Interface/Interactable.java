@@ -1,4 +1,6 @@
-package nl.rug.oop.rpg;
+package nl.rug.oop.rpg.Interface;
+
+import nl.rug.oop.rpg.Core.Player;
 
 /**
  * Marks an object the player can interact with in the game world.

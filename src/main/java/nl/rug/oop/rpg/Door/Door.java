@@ -1,9 +1,9 @@
 package nl.rug.oop.rpg.Door;
 
-import nl.rug.oop.rpg.Inspectable;
-import nl.rug.oop.rpg.Interactable;
-import nl.rug.oop.rpg.Player;
-import nl.rug.oop.rpg.Room;
+import nl.rug.oop.rpg.Core.Player;
+import nl.rug.oop.rpg.Core.Room;
+import nl.rug.oop.rpg.Interface.Inspectable;
+import nl.rug.oop.rpg.Interface.Interactable;
 
 import java.io.Serializable;
 
@@ -13,13 +13,13 @@ import java.io.Serializable;
 public class Door implements Inspectable, Interactable, Serializable {
     private static final long serialVersionUID = 42L;
     /**
-     * A short textual description of the door.
-     */
-    private String description;
-    /**
      * The room this door leads to.
      */
     protected Room destination;
+    /**
+     * A short textual description of the door.
+     */
+    private String description;
 
     /**
      * Constructs a new Door with the given description.
