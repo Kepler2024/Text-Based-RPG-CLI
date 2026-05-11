@@ -1,13 +1,13 @@
 package nl.rug.oop.rpg.NPC;
 
-import java.io.Serializable;
-
 import lombok.Getter;
 import lombok.Setter;
 import nl.rug.oop.rpg.Core.Player;
 import nl.rug.oop.rpg.Interface.Inspectable;
 import nl.rug.oop.rpg.Interface.Interactable;
 import nl.rug.oop.rpg.Quest.Quest;
+
+import java.io.Serializable;
 
 /**
  * Represents a non-player character that lives in a room.
@@ -17,7 +17,6 @@ public class NPC implements Inspectable, Interactable, Serializable {
     private static final long serialVersionUID = 42L;
 
     /**
-     * The display name of the NPC.
      * -- GETTER --
      * Returns the name of the NPC.
      *
@@ -26,7 +25,6 @@ public class NPC implements Inspectable, Interactable, Serializable {
     @Getter
     protected final String name;
     /**
-     * A short textual description of the NPC.
      * -- GETTER --
      * Returns the description of the NPC.
      *
@@ -35,10 +33,7 @@ public class NPC implements Inspectable, Interactable, Serializable {
     @Getter
     private final String description;
     /**
-     * The damage the NPC deals per attack.
      * -- GETTER --
-     * =======
-     * >>>>>>> e454c5c (refactor: remove and readd ins and int function)
      * Returns the damage value of the NPC.
      *
      * @return the NPC's damage
@@ -46,7 +41,6 @@ public class NPC implements Inspectable, Interactable, Serializable {
     @Getter
     protected int damage;
     /**
-     * The current health of the NPC.
      * -- GETTER --
      * Returns the current health of the NPC.
      *
@@ -55,7 +49,6 @@ public class NPC implements Inspectable, Interactable, Serializable {
     @Getter
     protected int health;
     /**
-     * A Quest given to the player
      * -- SETTER --
      * Sets the quest this NPC will grant to the player on interaction.
      *
@@ -81,7 +74,6 @@ public class NPC implements Inspectable, Interactable, Serializable {
     }
 
     /**
-     * <<<<<<< HEAD
      * Prints the description of the NPC.
      */
     @Override

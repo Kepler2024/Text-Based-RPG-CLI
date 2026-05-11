@@ -12,7 +12,7 @@ public class GuardianDoor extends Door {
 
     /**
      * Constructs a new GuardianDoor with the given description.
-     * 
+     *
      * @param description a short description of the door
      *                    s
      */
@@ -22,7 +22,7 @@ public class GuardianDoor extends Door {
 
     /**
      * Interacts with the door, checking if all enemies in the current room are defeated.
-     * 
+     *
      * @param player the player interacting with the door
      */
     @Override

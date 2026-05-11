@@ -1,9 +1,9 @@
 package nl.rug.oop.rpg.Item;
 
-import java.io.Serializable;
-
 import nl.rug.oop.rpg.Core.Player;
 import nl.rug.oop.rpg.Interface.Inspectable;
+
+import java.io.Serializable;
 
 /**
  * Base class for items the player can carry and use.

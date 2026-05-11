@@ -9,14 +9,10 @@ import nl.rug.oop.rpg.Core.GameStorage;
 import nl.rug.oop.rpg.Core.Player;
 import nl.rug.oop.rpg.Core.Room;
 import nl.rug.oop.rpg.Core.Settings;
+import nl.rug.oop.rpg.Core.WorldBuilder;
 import nl.rug.oop.rpg.Door.Door;
-import nl.rug.oop.rpg.Item.ElixirItem;
 import nl.rug.oop.rpg.Item.Item;
-import nl.rug.oop.rpg.Item.ShieldItem;
-import nl.rug.oop.rpg.NPC.Enemy;
 import nl.rug.oop.rpg.NPC.NPC;
-import nl.rug.oop.rpg.Quest.CollectQuest;
-import nl.rug.oop.rpg.Quest.DefeatQuest;
 import nl.rug.oop.rpg.Quest.Quest;
 
 /**
@@ -24,14 +20,18 @@ import nl.rug.oop.rpg.Quest.Quest;
  */
 public class Game {
 
-    /** The player participating in this game. */
-    private Player player;
-
-    /** Scanner used to read console input. */
+    /**
+     * Scanner used to read console input.
+     */
     private final Scanner scanner = new Scanner(System.in);
-
-    /** Storage manager used for saving and loading. */
+    /**
+     * Storage manager used for saving and loading.
+     */
     private final GameStorage gameStorage = new GameStorage();
+    /**
+     * The player participating in this game.
+     */
+    private Player player;
 
     /**
      * Constructs a new Game and initialises the world.
@@ -45,112 +45,22 @@ public class Game {
      * Creates the game world with rooms, NPCs, and enemies.
      */
     private void createWorld() {
-        // Create Enemies
-        Enemy goblin = new Enemy("Goblin", "A small green creature with sharp teeth", 30, 3);
-        Enemy skeleton = new Enemy("Skeleton", "Bones rattling ominously", 50, 4);
-        Enemy dragon = new Enemy("Dragon", "A massive winged beast breathing fire", 120, 8);
-
-        // Create NPCs with varied purposes
-        NPC shopkeeper = new NPC(
-                "Shopkeeper", "A wise shopkeeper who sells rare items.", 100, 0
-        );
-        NPC blacksmith = new NPC(
-                "Blacksmith", "A gruff blacksmith crafting weapons.", 100, 0
-        );
-        NPC guard = new NPC(
-                "Captain Vale", "A seasoned knight protecting the kingdom.", 150, 2
-        );
-
-        // Create Items
-        Item elixir1 = new ElixirItem();
-        Item elixir2 = new ElixirItem();
-        Item shield = new ShieldItem();
-
-        // Create Quests
-        DefeatQuest defeatGoblin = new DefeatQuest(goblin);
-        DefeatQuest defeatDragon = new DefeatQuest(dragon);
-        CollectQuest collectItems = new CollectQuest(3);
-
-        // Room 1: Tavern (Starting Room)
-        Room tavern = new Room(
-                "You stand in a cozy tavern. The smell of ale and wood smoke fills the air. " + "A flickering fireplace casts dancing shadows on the walls.", new ArrayList<>(), new ArrayList<>(List.of(shopkeeper, blacksmith))
-        );
-
-        // Room 2: Forest Path
-        Room forestPath = new Room(
-                "A dense forest surrounds you. Ancient trees tower overhead, and you hear " + "the distant sounds of creatures moving through the underbrush.", new ArrayList<>(), new ArrayList<>(List.of(goblin))
-        );
-
-        // Room 3: Goblin Cave
-        Room goblinCave = new Room(
-                "A damp cave with glowing fungi on the walls. This is clearly a goblin lair. " + "You find treasures scattered about.", new ArrayList<>(), new ArrayList<>(List.of())
-        );
-
-        // Room 4: Skeleton Crypt
-        Room crypt = new Room(
-                "A dark, cold crypt filled with coffins. The air feels heavy and oppressive. " + "A skeleton shambles towards you.", new ArrayList<>(), new ArrayList<>(List.of(skeleton))
-        );
-
-        // Room 5: Dragon's Lair
-        Room dragonLair = new Room(
-                "You enter a massive cavern filled with gold and treasure. " + "A colossal dragon rests on a mountain of coins.", new ArrayList<>(), new ArrayList<>(List.of(dragon, guard))
-        );
-
-        // Create and connect Doors
-        Door doorToForest = new Door("A wooden gate leading to the forest.");
-        doorToForest.setDestination(forestPath);
-
-        Door doorToCave = new Door("A cave entrance shrouded in darkness.");
-        doorToCave.setDestination(goblinCave);
-
-        Door doorToCrypt = new Door("A stone door with skeletal markings.");
-        doorToCrypt.setDestination(crypt);
-
-        Door doorToDragon = new Door("A grand golden door radiating heat.");
-        doorToDragon.setDestination(dragonLair);
-
-        Door doorBackToTavern1 = new Door("A path leading back to the tavern.");
-        doorBackToTavern1.setDestination(tavern);
-
-        Door doorBackToTavern2 = new Door("A path leading back to the tavern.");
-        doorBackToTavern2.setDestination(tavern);
-
-        Door doorBackToTavern3 = new Door("A path leading back to the tavern.");
-        doorBackToTavern3.setDestination(tavern);
-
-        Door doorBackToTavern4 = new Door("A path leading back to the tavern.");
-        doorBackToTavern4.setDestination(tavern);
-
-        // Assemble the world
-        tavern.addDoor(doorToForest);
-        tavern.addDoor(doorToCrypt);
-        tavern.addDoor(doorToDragon);
-
-        forestPath.addDoor(doorToCave);
-        forestPath.addDoor(doorBackToTavern1);
-
-        goblinCave.addDoor(doorBackToTavern2);
-
-        crypt.addDoor(doorBackToTavern3);
-
-        dragonLair.addDoor(doorBackToTavern4);
-
-        // Add quests to player
-        player.addQuest(defeatGoblin);
-        player.addQuest(defeatDragon);
-        player.addQuest(collectItems);
-
-        // Set starting room
-        player.setCurrentRoom(tavern);
+        WorldBuilder builder = new WorldBuilder();
+        Room startingRoom = builder.build();
+        builder.getQuests().forEach(player::addQuest);
+        player.setCurrentRoom(startingRoom);
     }
 
     /**
      * Runs the main game loop until the player dies.
      */
     public void start() {
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            System.out.println("\nGame over! Goodbye!");
+        }));
+
         while (player.isAlive()) {
             printMenu();
-
             try {
                 int input = scanner.nextInt();
                 scanner.nextLine();
@@ -164,7 +74,9 @@ public class Game {
         System.out.println("Game over!");
     }
 
-    /** Prints the main interaction menu. */
+    /**
+     * Prints the main interaction menu.
+     */
     private void printMenu() {
         System.out.println("What do you want to do?");
         System.out.println(" (0) Look around");
@@ -177,6 +89,7 @@ public class Game {
         System.out.println(" (7) Quickload");
         System.out.println(" (8) Save Game");
         System.out.println(" (9) Load Game");
+        System.out.println(" (10) Quit Game");
     }
 
     /**
@@ -196,11 +109,16 @@ public class Game {
             case 7 -> handleQuickLoad();
             case 8 -> handleSaveGame();
             case 9 -> handleLoadGame();
+            case 10 -> {
+                System.exit(0);
+            }
             default -> System.out.println("Invalid option, try again.");
         }
     }
 
-    /** Handles door interaction. */
+    /**
+     * Handles door interaction.
+     */
     private void handleDoors() {
         System.out.println("You look if there is a door");
 
@@ -231,7 +149,9 @@ public class Game {
         }
     }
 
-    /** Handles NPC interaction. */
+    /**
+     * Handles NPC interaction.
+     */
     private void handleNPCs() {
         System.out.println("You look if there's someone here.");
 
@@ -256,7 +176,9 @@ public class Game {
         }
     }
 
-    /** Handles difficulty selection. */
+    /**
+     * Handles difficulty selection.
+     */
     private void handleDifficulty() {
         System.out.println("Difficulty options:");
         System.out.println(" (0) Easy");
@@ -283,7 +205,9 @@ public class Game {
         }
     }
 
-    /** Handles inventory interaction. */
+    /**
+     * Handles inventory interaction.
+     */
     private void handleItems() {
         ArrayList<Item> items = player.getInventory();
 
@@ -317,7 +241,9 @@ public class Game {
         }
     }
 
-    /** Displays quests. */
+    /**
+     * Displays quests.
+     */
     private void handleQuests() {
         ArrayList<Quest> quests = player.getQuests();
 
@@ -336,12 +262,16 @@ public class Game {
         }
     }
 
-    /** Quicksaves the game. */
+    /**
+     * Quicksaves the game.
+     */
     private void handleQuickSave() {
         gameStorage.quicksave(player);
     }
 
-    /** Quickloads the game. */
+    /**
+     * Quickloads the game.
+     */
     private void handleQuickLoad() {
         Player loaded = gameStorage.quickLoad();
         if (loaded != null) {
@@ -349,7 +279,9 @@ public class Game {
         }
     }
 
-    /** Handles named save. */
+    /**
+     * Handles named save.
+     */
     private void handleSaveGame() {
         System.out.println("Filename?");
         String saveName = scanner.next();
@@ -364,7 +296,9 @@ public class Game {
         gameStorage.saveGame(saveName, player);
     }
 
-    /** Handles named load. */
+    /**
+     * Handles named load.
+     */
     private void handleLoadGame() {
         List<String> saves = gameStorage.listSaves();
 

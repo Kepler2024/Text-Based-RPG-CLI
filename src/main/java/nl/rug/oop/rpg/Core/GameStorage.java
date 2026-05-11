@@ -1,11 +1,6 @@
 package nl.rug.oop.rpg.Core;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -15,10 +10,14 @@ import java.util.List;
  */
 public class GameStorage {
 
-    /** Directory where save files are stored. */
+    /**
+     * Directory where save files are stored.
+     */
     private static final String SAVE_DIRECTORY = "savedgames";
 
-    /** Filename used for quicksave. */
+    /**
+     * Filename used for quicksave.
+     */
     private static final String QUICKSAVE_FILE = "quicksave";
 
     /**

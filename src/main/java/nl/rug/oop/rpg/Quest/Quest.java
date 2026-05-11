@@ -1,8 +1,8 @@
 package nl.rug.oop.rpg.Quest;
 
-import java.io.Serializable;
-
 import nl.rug.oop.rpg.Core.Player;
+
+import java.io.Serializable;
 
 /**
  * An abstract quest that the player can undertake.

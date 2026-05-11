@@ -20,7 +20,7 @@ public class DefeatQuest extends Quest {
      */
     public DefeatQuest(Enemy targetEnemy) {
         super(
-                "Defeat" + targetEnemy.getName(), "Defeat the enemy named:" + targetEnemy.getName()
+                "Defeat " + targetEnemy.getName(), "Defeat the enemy named: " + targetEnemy.getName()
         );
         this.targetEnemy = targetEnemy;
     }

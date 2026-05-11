@@ -9,7 +9,7 @@ public class EvilDoor extends Door {
 
     /**
      * Constructs a new EvilDoor with the given description.
-     * 
+     *
      * @param description a short description of the door
      */
     public EvilDoor(String description) {
@@ -19,7 +19,7 @@ public class EvilDoor extends Door {
 
     /**
      * Interacts with the door, causing the player to take damage.
-     * 
+     *
      * @param player the player interacting with the door
      */
     @Override

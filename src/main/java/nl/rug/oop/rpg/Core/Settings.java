@@ -9,7 +9,9 @@ public class Settings implements Serializable {
 
     private static final long serialVersionUID = 42L;
 
-    /** Singleton instance of the Settings class. */
+    /**
+     * Singleton instance of the Settings class.
+     */
     private static final Settings INSTANCE = new Settings();
 
     /**

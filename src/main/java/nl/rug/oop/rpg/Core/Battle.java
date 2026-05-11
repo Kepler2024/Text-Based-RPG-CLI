@@ -1,11 +1,11 @@
 package nl.rug.oop.rpg.Core;
 
-import java.util.InputMismatchException;
-import java.util.Scanner;
-
 import nl.rug.oop.rpg.Item.ElixirItem;
 import nl.rug.oop.rpg.Item.Item;
 import nl.rug.oop.rpg.NPC.Enemy;
+
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
 /**
  * Handles combat between a player and an enemy.

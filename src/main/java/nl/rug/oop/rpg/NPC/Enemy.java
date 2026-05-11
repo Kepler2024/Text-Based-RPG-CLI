@@ -1,9 +1,9 @@
 package nl.rug.oop.rpg.NPC;
 
-import nl.rug.oop.rpg.Interface.Attackable;
 import nl.rug.oop.rpg.Core.Battle;
 import nl.rug.oop.rpg.Core.Player;
 import nl.rug.oop.rpg.Core.Settings;
+import nl.rug.oop.rpg.Interface.Attackable;
 
 /**
  * Represents a hostile NPC the player can fight.

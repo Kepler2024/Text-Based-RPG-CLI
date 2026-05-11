@@ -1,27 +1,35 @@
 package nl.rug.oop.rpg.Core;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-
 import nl.rug.oop.rpg.Door.Door;
 import nl.rug.oop.rpg.Interface.Inspectable;
 import nl.rug.oop.rpg.NPC.NPC;
+
+import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * Represents a room in the game world that may contain doors and NPCs.
  */
 public class Room implements Inspectable, Serializable {
 
-    /** Serial version UID for serialization. */
+    /**
+     * Serial version UID for serialization.
+     */
     private static final long serialVersionUID = 42L;
 
-    /** A short textual description of the room. */
+    /**
+     * A short textual description of the room.
+     */
     private String description;
 
-    /** The list of doors that lead out of this room. */
+    /**
+     * The list of doors that lead out of this room.
+     */
     private ArrayList<Door> doors;
 
-    /** The list of NPCs currently present in this room. */
+    /**
+     * The list of NPCs currently present in this room.
+     */
     private ArrayList<NPC> npcs;
 
     /**
