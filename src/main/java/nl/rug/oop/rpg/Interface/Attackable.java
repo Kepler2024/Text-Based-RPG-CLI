@@ -32,11 +32,4 @@ public interface Attackable {
      */
     boolean isAlive();
 
-    /**
-     * Attacks the given target.
-     *
-     * @param target the attackable entity to deal damage to
-     */
-    void attack(Attackable target);
-
 }
