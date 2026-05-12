@@ -1,5 +1,8 @@
 package nl.rug.oop.rpg.Core;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import lombok.Getter;
 import nl.rug.oop.rpg.Door.Door;
 import nl.rug.oop.rpg.Door.EvilDoor;
@@ -9,9 +12,6 @@ import nl.rug.oop.rpg.NPC.NPC;
 import nl.rug.oop.rpg.Quest.CollectQuest;
 import nl.rug.oop.rpg.Quest.DefeatQuest;
 import nl.rug.oop.rpg.Quest.Quest;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Builds the game world with all rooms, NPCs, enemies, and quests.
@@ -23,7 +23,7 @@ public class WorldBuilder {
      * List of quests created during world building.
      */
     @Getter
-    private List<Quest> quests = new ArrayList<>();
+    private List<Quest> quests = new ArrayList<Quest>();
 
     /**
      * Builds the complete game world.
@@ -133,7 +133,7 @@ public class WorldBuilder {
                 new ArrayList<>(List.of(enemies[2], npcs[2]))
         ));
 
-        return roomList.toArray(new Room[0]);
+        return roomList.toArray(Room[]::new);
     }
 
     /**
