@@ -79,7 +79,6 @@ public class Battle {
 
         if (!player.isAlive()) {
             System.out.println("You have been defeated by " + enemy.getName() + "!");
-            player.heal(player.getMaxHealth());
         }
 
     }
