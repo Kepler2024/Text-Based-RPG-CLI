@@ -95,11 +95,11 @@ public class Battle {
      * @param input the chosen option
      */
     private void handleInput(int input) {
-        switch (input) {
-            case 0 -> player.attack(enemy);
-            case 1 -> System.out.println("Run not implemented yet.");
-            default -> System.out.println("Invalid option.");
-        }
+        // switch (input) {
+        // case 0 -> player.attack(enemy);
+        // case 1 -> System.out.println("Run not implemented yet.");
+        // default -> System.out.println("Invalid option.");
+        // }
     }
 
     /**
