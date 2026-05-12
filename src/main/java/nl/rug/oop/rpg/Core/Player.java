@@ -1,14 +1,14 @@
 package nl.rug.oop.rpg.Core;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+
 import lombok.Getter;
 import lombok.Setter;
 import nl.rug.oop.rpg.Interface.Attackable;
 import nl.rug.oop.rpg.Item.Item;
 import nl.rug.oop.rpg.Item.ShieldItem;
 import nl.rug.oop.rpg.Quest.Quest;
-
-import java.io.Serializable;
-import java.util.ArrayList;
 
 /**
  * Represents the player character controlled by the user.
@@ -76,7 +76,7 @@ public class Player implements Attackable, Serializable {
      * The items the player is carrying.
      */
     @Getter
-    private ArrayList<Item> inventory = new ArrayList<>();
+    private ArrayList<Item> inventory = new ArrayList<Item>();
     /**
      * Whether the player has an active shield blocking the next hit.
      */

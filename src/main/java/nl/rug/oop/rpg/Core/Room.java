@@ -1,11 +1,12 @@
 package nl.rug.oop.rpg.Core;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+
+import lombok.Getter;
 import nl.rug.oop.rpg.Door.Door;
 import nl.rug.oop.rpg.Interface.Inspectable;
 import nl.rug.oop.rpg.NPC.NPC;
-
-import java.io.Serializable;
-import java.util.ArrayList;
 
 /**
  * Represents a room in the game world that may contain doors and NPCs.
@@ -30,7 +31,8 @@ public class Room implements Inspectable, Serializable {
     /**
      * The list of NPCs currently present in this room.
      */
-    private ArrayList<NPC> npcs;
+    @Getter
+    private ArrayList<NPC> npcs = new ArrayList<NPC>();
 
     /**
      * Constructs a new Room.
@@ -72,14 +74,6 @@ public class Room implements Inspectable, Serializable {
         return doors;
     }
 
-    /**
-     * Returns the list of NPCs.
-     *
-     * @return list of NPCs
-     */
-    public ArrayList<NPC> getNPCs() {
-        return npcs;
-    }
 
     /**
      * Adds a door to the room.

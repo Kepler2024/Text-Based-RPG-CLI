@@ -155,7 +155,7 @@ public class Game {
     private void handleNPCs() {
         System.out.println("You look if there's someone here.");
 
-        ArrayList<NPC> npcs = new ArrayList<>(player.getCurrentRoom().getNPCs());
+        ArrayList<NPC> npcs = new ArrayList<>(player.getCurrentRoom().getNpcs());
 
         if (npcs.isEmpty()) {
             System.out.println("There is no one here.");
