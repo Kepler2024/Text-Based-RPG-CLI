@@ -35,7 +35,7 @@ public class WorldBuilder {
         NPC[] npcs = createNPCs();
         Room[] rooms = createRooms(enemies, npcs);
         connectRooms(rooms);
-        createQuests(enemies);
+        createQuests(enemies, npcs);
         return rooms[0];
     }
 
@@ -82,7 +82,10 @@ public class WorldBuilder {
                 150,
                 2
         );
-        return new NPC[]{shopkeeper, blacksmith, captainVale};
+        NPC healer = new NPC("Healer Elira", "A kind healer who restores health and cures ailments.", 100, 1);
+        NPC ranger = new NPC("Ranger Thorne", "A vigilant ranger who watches over the forest paths.", 120, 2);
+
+        return new NPC[]{shopkeeper, blacksmith, captainVale,healer,ranger};
     }
 
     /**
@@ -106,14 +109,14 @@ public class WorldBuilder {
         roomList.add(new Room(
                 "A dense forest surrounds you",
                 new ArrayList<>(),
-                new ArrayList<>(List.of(enemies[0]))
+                new ArrayList<>(List.of(enemies[0], npcs[3]))
         ));
 
         // Cave
         roomList.add(new Room(
                 "A damp cave with glowing fungi on the walls. This is clearly a goblin lair.",
                 new ArrayList<>(),
-                new ArrayList<>()
+                new ArrayList<>(List.of(npcs[4]))
         ));
 
         // Crypt
@@ -176,7 +179,9 @@ public class WorldBuilder {
      *
      * @param enemies array of enemies
      */
-    private void createQuests(Enemy[] enemies) {
+    private void createQuests(Enemy[] enemies, NPC[] npcs) {
+        npcs[3].setQuest(new DefeatQuest(enemies[0]));
+        npcs[4].setQuest(new CollectQuest(3));
         quests.add(new DefeatQuest(enemies[0]));
         quests.add(new DefeatQuest(enemies[2]));
         quests.add(new CollectQuest(3));

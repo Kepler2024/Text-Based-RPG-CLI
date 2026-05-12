@@ -19,7 +19,7 @@ public class CollectQuest extends Quest {
      */
     public CollectQuest(int requiredAmount) {
         super(
-                "Collect " + requiredAmount + "items", "Collect at least " + requiredAmount + "items in your inventory"
+                "Collect " + requiredAmount + " items", "Collect at least " + requiredAmount + "items in your inventory"
         );
         this.requiredAmount = requiredAmount;
     }
