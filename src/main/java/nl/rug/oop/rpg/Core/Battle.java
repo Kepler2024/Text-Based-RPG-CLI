@@ -6,6 +6,7 @@ import nl.rug.oop.rpg.NPC.Enemy;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import java.util.Random;
 
 /**
  * Handles combat between a player and an enemy.
@@ -23,6 +24,9 @@ public class Battle {
      * The scanner for reading user input.
      */
     private final Scanner scanner;
+    private boolean fleeing = false;
+    private boolean acted = false;
+    private static Random random = new Random();
 
     /**
      * Creates a new battle.
@@ -45,6 +49,7 @@ public class Battle {
 
         while (enemy.isAlive() && player.isAlive()) {
             printCombatMenu();
+            acted = false;
 
             try {
                 int input = scanner.nextInt();
@@ -54,8 +59,7 @@ public class Battle {
                 scanner.nextLine();
             }
 
-            if (enemy.isAlive()) {
-                offerShield();
+            if (acted && enemy.isAlive() && !fleeing) {
                 enemy.attack(player);
             }
         }
@@ -85,8 +89,11 @@ public class Battle {
      */
     private void printCombatMenu() {
         System.out.println("What do you want to do?");
-        System.out.println(" (0) Attack");
-        System.out.println(" (1) Run away");
+        System.out.println(" (0) Light Attack");
+        System.out.println(" (1) Heavy Attack");
+        System.out.println(" (2) Defend");
+        System.out.println(" (3) Use item");
+        System.out.println(" (4) Run away");
     }
 
     /**
@@ -95,30 +102,32 @@ public class Battle {
      * @param input the chosen option
      */
     private void handleInput(int input) {
-        // switch (input) {
-        // case 0 -> player.attack(enemy);
-        // case 1 -> System.out.println("Run not implemented yet.");
-        // default -> System.out.println("Invalid option.");
-        // }
+        switch (input) {
+            case 0 -> player.attackLight(enemy);
+            case 1 -> player.attackHeavy(enemy);
+            case 2 -> player.defend();
+            case 3 ->
+            default -> System.out.println("Invalid option.");
+        }
     }
 
     /**
      * Allows shield usage before enemy attack.
      */
-    private void offerShield() {
-        Item shield = player.getShield();
-
-        if (shield != null) {
-            System.out.println("Use shield?");
-            System.out.println(" (0) Yes");
-            System.out.println(" (1) No");
-
-            int choice = scanner.nextInt();
-
-            if (choice == 0) {
-                shield.use(player);
-                player.getInventory().remove(shield);
-            }
-        }
-    }
+    // private void offerShield() {
+    // Item shield = player.getShield();
+    //
+    // if (shield != null) {
+    // System.out.println("Use shield?");
+    // System.out.println(" (0) Yes");
+    // System.out.println(" (1) No");
+    //
+    // int choice = scanner.nextInt();
+    //
+    // if (choice == 0) {
+    // shield.use(player);
+    // player.getInventory().remove(shield);
+    // }
+    // }
+    // }
 }
