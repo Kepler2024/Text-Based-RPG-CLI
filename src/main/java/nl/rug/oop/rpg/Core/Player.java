@@ -71,7 +71,10 @@ public class Player implements Attackable, Serializable {
         if (shieldActive) {
             System.out.println("Shield blocked the attack!");
             shieldActive = false;
-            return;
+            damage = 0;
+        }
+        if (defending) {
+            damage /= 2;
         }
         health -= damage;
 
@@ -184,20 +187,6 @@ public class Player implements Attackable, Serializable {
     }
 
     /**
-     * Searches the player's inventory for a Shield item.
-     *
-     * @return the ShieldItem if found, or null if the player has no shield
-     */
-    public Item getShield() {
-        for (Item item : inventory) {
-            if (item instanceof ShieldItem) {
-                return item;
-            }
-        }
-        return null;
-    }
-
-    /**
      * Activates the player's shield, causing the next incoming attack to be
      * blocked.
      */
@@ -242,5 +231,12 @@ public class Player implements Attackable, Serializable {
         System.out.println("You swap your weapon! Damage increased from " +
                 damage + " to " + newDamage);
         this.damage = newDamage;
+    }
+
+    public void defend() {
+        this.defending = true;
+        System.out.println("You raised your guard and catch your breath...");
+        int healAmount = (int) (this.maxHealth * 0.1);
+        this.heal(healAmount);
     }
 }
