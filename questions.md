@@ -16,7 +16,7 @@ public class Room {
     public void setDescription(String description) {
         this.description = description;
     }
-} 
+}
 ```
 
 The second developer proposed another implementation:
@@ -33,11 +33,16 @@ Which of these two implementations would you select? And why?
 
 Justify your answer in at least 250 words. Please explain the consequences, benefits and drawbacks of each implementation and support it with an example.
 
-___
+---
 
 Answer:
+The first implementation, because it follows encapsulation by including a getter and a setter. Adding a getter and a setter method allows more flexibility such as adding its own validation, if a description needs to have non-empty descriptions with letters not just `setDescription(""). Encapsulation also makes it easier if the developer decides to change the way the getter and setter methods operate, For example: the game needs translations and it could be easily be modified. On the contrary, the downside would be more boilerplate code, since for every property, getter and setter methods must be defined inorder to follow this rule. This can increase code lines for classes with less than 2-5 properties. That is why data annotators like Lombok, helps minimize code redundancy.
 
-___
+For the second implementation, it might be ideal for small projects because public properties can be modified without any restriction outside of the class itself. But as the project becomes much larger, it could be less consistent because room description could be set accidentally at different parts of the program. In addition, public fields can be hard to maintain especially because it is hard to know how values are changed. The IDEA IDE includes a feature that checks the usage of a certain method. This can help track which parts of the code uses the getter and setter method, hence why encapsulation is important.
+
+In conclusion, even if public fields is more when writing the code, this comes in a cost of technical debt especially if you decide to change how the description behaves through localization. Thus encapsulation enables the developer to keep the class robust and flexibility.
+
+---
 
 # Question 2
 
@@ -56,11 +61,11 @@ What do you think about this opinion? Do you agree or disagree with this opinion
 
 Please justify your answer in at least 250 words, and support your justifications with an example.
 
-___
+---
 
 Answer:
 
-___
+---
 
 # Question 3
 
@@ -71,11 +76,11 @@ Which design pattern do `FileOutputStream` and `ObjectOutputStream` implement?
 
 Explain the roles of this design pattern and how `FileOutputStream` and `ObjectOutputStream` implement it. Also explain the benefit of implementing this design pattern.
 
-___
+---
 
 Answer:
 
-___
+---
 
 # Question 4
 
@@ -86,11 +91,11 @@ How could you prevent this kind of crash when you change your classes in the fut
 
 Answer in at least 150 words and explain with an example if you can.
 
-___
+---
 
 Answer:
 
-___
+---
 
 # Question 5
 
@@ -125,12 +130,12 @@ public class Key extends Item {
 }
 ```
 
-He argues that this is a better design because it is more flexible and extensible. 
+He argues that this is a better design because it is more flexible and extensible.
 
 Which design do you believe is more appropriate in the given context? Justify your answer in at most 150 words.
 
-___
+---
 
 Answer:
 
-___
+---
