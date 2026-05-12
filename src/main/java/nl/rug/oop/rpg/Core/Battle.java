@@ -1,15 +1,11 @@
 package nl.rug.oop.rpg.Core;
 
+import nl.rug.oop.rpg.Item.ElixirItem;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.util.Random;
 
-import nl.rug.oop.rpg.Item.ElixirItem;
-import nl.rug.oop.rpg.Item.Item;
 import nl.rug.oop.rpg.NPC.Enemy.Enemy;
-
-import java.util.InputMismatchException;
-import java.util.Scanner;
 
 /**
  * Handles combat between a player and an enemy.
@@ -105,31 +101,46 @@ public class Battle {
      */
     private void handleInput(int input) {
         switch (input) {
-            case 0 -> player.attackLight(enemy);
-            case 1 -> player.attackHeavy(enemy);
-            case 2 -> player.defend();
-            case 3 ->
+            case 0 -> handleLightAttack();
+            case 1 -> handleHeavyAttack();
+            case 2 -> handleDefend();
+            case 3 -> handleUseItem();
+            case 4 -> handleRunAway();
             default -> System.out.println("Invalid option.");
         }
     }
 
-    /**
-     * Allows shield usage before enemy attack.
-     */
-    // private void offerShield() {
-    // Item shield = player.getShield();
-    //
-    // if (shield != null) {
-    // System.out.println("Use shield?");
-    // System.out.println(" (0) Yes");
-    // System.out.println(" (1) No");
-    //
-    // int choice = scanner.nextInt();
-    //
-    // if (choice == 0) {
-    // shield.use(player);
-    // player.getInventory().remove(shield);
-    // }
-    // }
-    // }
+    private void handleLightAttack() {
+        player.attackLight(enemy);
+        acted = true;
+    }
+
+    private void handleHeavyAttack() {
+        player.attackHeavy(enemy);
+        acted = true;
+    }
+
+    private void handleDefend() {
+        player.defend();
+        acted = true;
+    }
+
+    private void handleUseItem() {
+        if (InventoryUI.handleItems(player, scanner)) {
+            acted = true;
+        } else {
+            acted = false;
+        }
+    }
+
+    private void handleRunAway() {
+        if (random.nextDouble() < 0.5) {
+            System.out.println("You successfully fled from the battle!");
+            fleeing = true;
+        } else {
+            System.out.println("You failed to flee!");
+            acted = true;
+        }
+    }
+
 }
