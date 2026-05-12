@@ -1,8 +1,9 @@
-package nl.rug.oop.rpg.NPC;
+package nl.rug.oop.rpg.NPC.Enemy;
 
 import nl.rug.oop.rpg.Interface.Attackable;
 import java.util.Random;
 import nl.rug.oop.rpg.Core.*;
+import nl.rug.oop.rpg.NPC.NPC;
 
 /**
  * Represents a hostile NPC the player can fight.
@@ -79,7 +80,6 @@ public class Enemy extends NPC implements Attackable {
      * Attacks the given target, dealing damage scaled by the current difficulty
      * multiplier.
      *
-     * @param target the attackable entity to deal damage to
      */
     public void attack(Attackable target) {
         AttackResult r = calculateAttack(criticalChance, missChance, 0.1, 1.0f);
