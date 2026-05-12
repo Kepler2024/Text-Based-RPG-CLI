@@ -48,9 +48,8 @@ public class Enemy extends NPC implements Attackable {
     }
 
     private AttackResult calculateAttack(double criticalChance, double missChance, double variance, float mult) {
-        double roll = RANDOM.nextDouble();
 
-        if (roll < missChance) {
+        if (RANDOM.nextDouble() < missChance) {
             return new AttackResult(0, true, false);
         }
         double baseDamage = damage * mult * Settings.getInstance().getDifficultyMultiplier();
@@ -58,7 +57,7 @@ public class Enemy extends NPC implements Attackable {
         double upperBound = baseDamage * (1 + variance);
         int finalDamage = (int) (lowerBound + (upperBound - lowerBound) * RANDOM.nextDouble());
 
-        if (roll < criticalChance) {
+        if (RANDOM.nextDouble() < criticalChance) {
             finalDamage = (int) (finalDamage * this.criticalMultiplier);
             return new AttackResult(finalDamage, false, true);
         } else {
