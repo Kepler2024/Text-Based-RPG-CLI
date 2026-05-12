@@ -1,11 +1,11 @@
 package nl.rug.oop.rpg.Core;
 
-import nl.rug.oop.rpg.Item.ElixirItem;
-import nl.rug.oop.rpg.Item.Item;
-import nl.rug.oop.rpg.NPC.Enemy;
-
 import java.util.InputMismatchException;
 import java.util.Scanner;
+
+import nl.rug.oop.rpg.Item.ElixirItem;
+import nl.rug.oop.rpg.Item.Item;
+import nl.rug.oop.rpg.NPC.Enemy.Enemy;
 
 /**
  * Handles combat between a player and an enemy.
@@ -75,6 +75,8 @@ public class Battle {
 
         if (!player.isAlive()) {
             System.out.println("You have been defeated by " + enemy.getName() + "!");
+            // player.heal(player.getMaxHealth());
+            System.exit(0);
         }
 
     }
