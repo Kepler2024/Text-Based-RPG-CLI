@@ -12,7 +12,7 @@ public class Assassin extends Player {
      * @param name the name of the assassin
      */
     public Assassin(String name) {
-        super(name, 80, 15);
+        super(name, 80, 22);
     }
 
     @Override
