@@ -1,7 +1,7 @@
 package nl.rug.oop.rpg.Quest;
 
 import nl.rug.oop.rpg.Core.Player;
-import nl.rug.oop.rpg.NPC.Enemy;
+import nl.rug.oop.rpg.NPC.Enemy.Enemy;
 
 /**
  * A quest that is completed when a specific enemy is defeated.
@@ -23,6 +23,15 @@ public class DefeatQuest extends Quest {
                 "Defeat " + targetEnemy.getName(), " Defeat the enemy named: " + targetEnemy.getName()
         );
         this.targetEnemy = targetEnemy;
+    }
+
+    /**
+     * Returns the target enemy for this quest.
+     *
+     * @return the target enemy
+     */
+    public Enemy getTargetEnemy() {
+        return targetEnemy;
     }
 
     /**
