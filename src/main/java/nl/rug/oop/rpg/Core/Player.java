@@ -1,8 +1,5 @@
 package nl.rug.oop.rpg.Core;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-
 import lombok.Getter;
 import lombok.Setter;
 import nl.rug.oop.rpg.Interface.Attackable;
@@ -10,6 +7,9 @@ import nl.rug.oop.rpg.Item.Item;
 import nl.rug.oop.rpg.Item.ShieldItem;
 import nl.rug.oop.rpg.Quest.Quest;
 import java.util.Random;
+
+import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * Represents the player character controlled by the user.
@@ -239,7 +239,7 @@ public class Player implements Attackable, Serializable {
      * @param newDamage the new damage value
      */
     public void swapWeapon(int newDamage) {
-        System.out.println("You swap your weapon! Damage increased from " + 
+        System.out.println("You swap your weapon! Damage increased from " +
                 damage + " to " + newDamage);
         this.damage = newDamage;
     }

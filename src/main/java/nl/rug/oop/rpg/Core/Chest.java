@@ -1,9 +1,9 @@
 package nl.rug.oop.rpg.Core;
 
-import java.io.Serializable;
-
 import nl.rug.oop.rpg.Interface.Interactable;
 import nl.rug.oop.rpg.Item.Weapon;
+
+import java.io.Serializable;
 
 /**
  * Represents a treasure chest containing a weapon.

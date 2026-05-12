@@ -1,13 +1,13 @@
 package nl.rug.oop.rpg.Core;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-
 import lombok.Getter;
 import nl.rug.oop.rpg.Door.Door;
 import nl.rug.oop.rpg.Interface.Inspectable;
 import nl.rug.oop.rpg.NPC.Enemy.Enemy;
 import nl.rug.oop.rpg.NPC.NPC;
+
+import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * Represents a room in the game world that may contain doors and NPCs.
@@ -119,7 +119,7 @@ public class Room implements Inspectable, Serializable {
     @Override
     public void inspect() {
         System.out.println(
-                "\nYou see: " + description 
+                "\nYou see: " + description
         );
         System.out.println("The room has " + doors.size() + " doors.");
     }

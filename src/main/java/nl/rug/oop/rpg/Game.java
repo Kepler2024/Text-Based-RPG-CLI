@@ -1,25 +1,20 @@
 package nl.rug.oop.rpg;
 
-import java.util.ArrayList;
-import java.util.InputMismatchException;
-import java.util.List;
-import java.util.Scanner;
-
-import nl.rug.oop.rpg.Core.Chest;
-import nl.rug.oop.rpg.Core.GameStorage;
-import nl.rug.oop.rpg.Core.Player;
+import nl.rug.oop.rpg.Core.*;
 import nl.rug.oop.rpg.Core.PlayerClasses.Assassin;
 import nl.rug.oop.rpg.Core.PlayerClasses.Knight;
 import nl.rug.oop.rpg.Core.PlayerClasses.Tank;
-import nl.rug.oop.rpg.Core.Room;
-import nl.rug.oop.rpg.Core.Settings;
-import nl.rug.oop.rpg.Core.WorldBuilder;
 import nl.rug.oop.rpg.Door.Door;
 import nl.rug.oop.rpg.Item.Item;
 import nl.rug.oop.rpg.NPC.Enemy.Enemy;
 import nl.rug.oop.rpg.NPC.NPC;
 import nl.rug.oop.rpg.Quest.DefeatQuest;
 import nl.rug.oop.rpg.Quest.Quest;
+
+import java.util.ArrayList;
+import java.util.InputMismatchException;
+import java.util.List;
+import java.util.Scanner;
 
 /**
  * Manages the main game loop and all player interactions.
@@ -49,7 +44,7 @@ public class Game {
         System.out.println("Eldoria has lost all hope since the High Table has lost their lives.");
         System.out.println("Everyone is now counting on you.");
         System.out.println("Defeat the evil forces that have made Earth pure chaos...\n");
-  
+
         showClassSelection();
 
         System.out.println("Now that you have chosen your path, let us begin our journey");
@@ -139,8 +134,8 @@ public class Game {
      * Prints the main interaction menu.
      */
     private void printMenu() {
-        System.out.println("\nWhat do you want to do? (" + player.getClassName() + 
-                " - HP: " + player.getHealth() + "/" + player.getMaxHealth() + 
+        System.out.println("\nWhat do you want to do? (" + player.getClassName() +
+                " - HP: " + player.getHealth() + "/" + player.getMaxHealth() +
                 " - DMG: " + player.getDamage() + ")");
 
         System.out.println(" (0) Look around");
@@ -189,17 +184,17 @@ public class Game {
 
         offerQuestsForCurrentRoom();
         Chest chest = player.getCurrentRoom().getChest();
-        
+
         if (player.getCurrentRoom().hasChestAppeared() && chest != null) {
             System.out.println("\nA treasure chest is glowing in the corner!");
             System.out.println("Would you like to open it? (y/n): ");
             String response = scanner.nextLine().trim().toLowerCase();
-         
+
             if (response.equals("y") && !chest.isOpened()) {
                 chest.interact(player);
                 System.out.println("Equip this weapon? (y/n): ");
                 String equipResponse = scanner.nextLine().trim().toLowerCase();
-                
+
                 if (equipResponse.equals("y")) {
                     chest.getWeapon().use(player);
                 }
@@ -236,7 +231,7 @@ public class Game {
         } else if (doorInput >= 0 && doorInput < doors.size()) {
             Door selectedDoor = doors.get(doorInput);
             selectedDoor.interact(player);
-            
+
             offerQuestsForCurrentRoom();
         } else {
             System.out.println("Option does not exist.");
@@ -344,7 +339,7 @@ public class Game {
 
         for (Enemy enemy : roomEnemies) {
             if (hasQuestForEnemy(enemy)) {
-                continue; 
+                continue;
             }
             DefeatQuest newQuest = new DefeatQuest(enemy);
             player.addQuest(newQuest);
@@ -489,8 +484,9 @@ public class Game {
         Settings.getInstance().setDifficultyMultiplier(settings.getDifficultyMultiplier());
     }
 
-
-
+    /**
+     * Shows the victory dialogue when the player defeats The Evil Lord.
+     */
     private void showVictoryDialogue() {
         System.out.println("\nYou have defeated The Evil Lord");
         System.out.println("The sun shines again on Eldoria, humanity is saved thanks to you!");
@@ -501,6 +497,8 @@ public class Game {
 
     /**
      * Checks if the final quest (defeat The Evil Lord) is completed.
+     *
+     * @return true if the final quest is completed, false otherwise
      */
     private boolean isFinalQuestCompleted() {
         for (Quest quest : player.getQuests()) {
@@ -510,5 +508,5 @@ public class Game {
         }
         return false;
     }
-  
+
 }

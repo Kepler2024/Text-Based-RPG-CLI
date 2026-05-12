@@ -59,7 +59,7 @@ public class WorldBuilder {
                 "A skeleton warrior, guarding the entrance to the dungeon.",
                 50,
                 4
-        );     
+        );
         Enemy golem = new Enemy("Golem",
                 "A massive stone creature with glowing eyes, blocking your path.",
                 90,
@@ -112,22 +112,22 @@ public class WorldBuilder {
 
         // Room 0: Dungeon Entrance (starting point)
         roomList.add(createDungeonEntrance());
-        
+
         // Room 1: Skeleton's Den
         roomList.add(createSkeletonsDen(enemies));
-        
+
         // Room 2: Fallen Knight's Chamber
         roomList.add(createFallenKnightChamber(npcs));
-        
+
         // Room 3: Golem's Chamber
         roomList.add(createGolemChamber(enemies));
-        
+
         // Room 4: Big Bad Wolf Room
         roomList.add(createBigBadWolfRoom(enemies));
-        
+
         // Room 5: Larva Room
         roomList.add(createLarvaSnailRoom(enemies));
-        
+
         // Room 6: The Lord's Throne Room
         roomList.add(createLordsThroneRoom(enemies));
 
@@ -142,7 +142,7 @@ public class WorldBuilder {
     private Room createDungeonEntrance() {
         return new Room(
                 """
-                An entrance to a dark, foreboding dungeon.""",
+                        An entrance to a dark, foreboding dungeon.""",
                 new ArrayList<>(),
                 new ArrayList<>()
         );
@@ -156,13 +156,13 @@ public class WorldBuilder {
     private void addChests(Room[] rooms) {
         // Chest for Skeleton room (Room 1)
         rooms[1].setChest(new Chest(new Weapon("Iron Sword", "A sturdy iron sword", 18)));
-        
+
         // Chest for Golem room (Room 3)
         rooms[3].setChest(new Chest(new Weapon("Hammer of the Golem", "A mighty hammer for stone-breaking", 25)));
 
         // Chest for Big Bad Wolf room (Room 4)
         rooms[4].setChest(new Chest(new Weapon("Wolf's Fang", "A sharp dagger made from wolf fangs", 20)));
-        
+
         // Chest for Larva the Snail room (Room 5)
         rooms[5].setChest(new Chest(new Weapon("Lava Blade", "A sword forged in lava, extremely hot", 22)));
     }
@@ -231,7 +231,7 @@ public class WorldBuilder {
      */
     private Room createLarvaSnailRoom(Enemy[] enemies) {
         return new Room(
-                        "The heat is intense, and the ground is unstable.",
+                "The heat is intense, and the ground is unstable.",
                 new ArrayList<>(),
                 new ArrayList<>(List.of(enemies[3]))
         );
@@ -261,24 +261,24 @@ public class WorldBuilder {
 
         // From Entrance to Skeleton's Den
         connections.add(new DoorConnection(0, 1, "The entrance to the dungeon proper.", DoorType.NORMAL));
-        
+
         // From Skeleton's Den to Fallen Knight (exit requires defeating skeleton)
         connections.add(new DoorConnection(1, 2, "A passage deeper into the dungeon.", DoorType.GUARDIAN));
-        
+
         // From Fallen Knight to Golem's Chamber
         connections.add(new DoorConnection(2, 3, "The path to the ancient chamber.", DoorType.NORMAL));
-        
+
         // Exit from Big Bad Wolf (requires defeat)
         connections.add(new DoorConnection(3, 4, "A passage after the howling ceases.", DoorType.GUARDIAN));
-        
+
         // Exit from Larva (requires defeat)
         connections.add(new DoorConnection(3, 5, "The cool passage leaving the lava chamber.", DoorType.GUARDIAN));
-        
+
         // to Lord's Throne Room
         connections.add(new DoorConnection(4, 6, "The throne room of The Evil Lord.", DoorType.GUARDIAN));
         // 2to Lord's Throne Room
         connections.add(new DoorConnection(5, 6, "The throne room of The Evil Lord.", DoorType.GUARDIAN));
-        
+
         for (DoorConnection conn : connections) {
             Door door = createDoor(conn.doorType, conn.description);
             door.setDestination(rooms[conn.toRoom]);
@@ -313,38 +313,47 @@ public class WorldBuilder {
         quests.add(new DefeatQuest(enemies[4])); // Defeat The Lord (main quest)
     }
 
-
+    /**
+     * Randomly adds statues to rooms (except the entrance) to provide variety and potential buffs.
+     *
+     * @param rooms array of all rooms
+     */
     private void addRandomStatues(Room[] rooms) {
         Random random = new Random();
 
         for (int i = 1; i < rooms.length; i++) {
-                int roll = random.nextInt(3);
+            int roll = random.nextInt(3);
 
-                NPC statue = null;
+            NPC statue = null;
 
-                switch (roll) {
-                case 0 -> statue = new RedStatue(
+            switch (roll) {
+                case 0 -> {
+                    
+                    statue = new RedStatue(
                         "Red Statue",
                         "A glowing red statue filled with mighty power.",
                         0,
                         0
-                );
+                    );
+                }
 
-                case 1 -> statue = new WhiteStatue(
+                case 1 -> {
+                    statue = new WhiteStatue(
                         "White Statue",
                         "A peaceful white statue radiating healing energy.",
                         0,
                         0
-                );
+                    );
+                }
 
                 default -> {
-                        continue;
+                    continue;
                 }
-                }
+            }
 
-                rooms[i].getNpcs().add(statue);
+            rooms[i].getNpcs().add(statue);
         }
-    }   
+    }
 
     /**
      * Enum representing different types of doors.
