@@ -8,6 +8,7 @@ import nl.rug.oop.rpg.NPC.NPC;
  * interacted with.
  */
 public abstract class Statue extends NPC {
+    /** True once this statue has been triggered; further interactions are ignored. */
     protected boolean used = false;
 
     /**

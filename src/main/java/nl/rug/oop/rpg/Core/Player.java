@@ -4,7 +4,6 @@ import lombok.Getter;
 import lombok.Setter;
 import nl.rug.oop.rpg.Interface.Attackable;
 import nl.rug.oop.rpg.Item.Item;
-import nl.rug.oop.rpg.Item.ShieldItem;
 import nl.rug.oop.rpg.Quest.Quest;
 import java.util.Random;
 
@@ -19,12 +18,18 @@ import java.util.ArrayList;
 public class Player implements Attackable, Serializable {
     private static final long serialVersionUID = 42L;
 
+    /** The display name of the player. */
     private final String name;
+    /** Base damage the player deals per attack (modified by equipped weapon). */
     private int damage;
+    /** The maximum health of the player. */
     private int maxHealth;
+    /** The room the player is currently in. */
     private Room currentRoom;
+    /** Current health of the player; cannot drop below 0. */
     private int health;
 
+    /** True while the player is in defend stance (next hit is halved). */
     private boolean defending = false;
 
     /**
@@ -37,11 +42,17 @@ public class Player implements Attackable, Serializable {
      */
     private boolean shieldActive = false;
 
+    /** The quests the player still needs to complete. */
     private ArrayList<Quest> quests = new ArrayList<>();
+    /** RNG used to roll crit / miss for attacks. */
     private final Random RANDOM = new Random();
+    /** Probability (0..1) of landing a critical hit on an attack. */
     private double criticalChance = 0.1;
+    /** Multiplier applied to damage on a critical hit. */
     private double criticalMultiplier = 1.5;
+    /** Probability (0..1) that a light attack misses. */
     private double missChanceLight = 0.05;
+    /** Probability (0..1) that a heavy attack misses. */
     private double missChanceHeavy = 0.25;
 
     /**
@@ -71,10 +82,12 @@ public class Player implements Attackable, Serializable {
         if (shieldActive) {
             System.out.println("Shield blocked the attack!");
             shieldActive = false;
-            damage = 0;
+            return;
         }
         if (defending) {
             damage /= 2;
+            System.out.println("You defended against the attack, reducing damage to " + damage + "!");
+            defending = false;
         }
         health -= damage;
 
@@ -129,6 +142,16 @@ public class Player implements Attackable, Serializable {
         System.out.println("You gained " + amount + " health!");
     }
 
+    /**
+     * Rolls a single attack: checks for miss, computes a randomized damage value within
+     * the given variance, and applies a crit multiplier on a successful crit roll.
+     *
+     * @param criticalChance probability (0..1) of a critical hit
+     * @param missChance     probability (0..1) of missing entirely
+     * @param variance       fractional damage spread (e.g. 0.1 = ±10%)
+     * @param mult           damage multiplier for this attack type (e.g. 0.7 light, 1.5 heavy)
+     * @return the resulting attack outcome
+     */
     private AttackResult calculateAttack(double criticalChance, double missChance, double variance, float mult) {
 
         if (RANDOM.nextDouble() < missChance) {
@@ -147,6 +170,11 @@ public class Player implements Attackable, Serializable {
         }
     }
 
+    /**
+     * Prints a human-readable message for the given attack result.
+     *
+     * @param r the attack outcome to describe
+     */
     private void printAttackResult(AttackResult r) {
         if (r.isMissed()) {
             System.out.println("missed!");
@@ -233,6 +261,9 @@ public class Player implements Attackable, Serializable {
         this.damage = newDamage;
     }
 
+    /**
+     * Enters defend stance: heals a small amount of health and halves the next incoming hit.
+     */
     public void defend() {
         this.defending = true;
         System.out.println("You raised your guard and catch your breath...");

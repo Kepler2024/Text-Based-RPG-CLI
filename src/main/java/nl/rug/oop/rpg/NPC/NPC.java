@@ -18,10 +18,15 @@ public class NPC implements Inspectable, Interactable, Serializable {
 
     private static final long serialVersionUID = 42L;
 
+    /** The display name of the NPC. */
     protected final String name;
+    /** A short description of the NPC. */
     private final String description;
+    /** The damage the NPC deals per attack. */
     protected int damage;
+    /** The current health of the NPC. */
     protected int health;
+    /** The quest granted to the player on first interaction, if any. */
     private Quest quest;
 
     /**

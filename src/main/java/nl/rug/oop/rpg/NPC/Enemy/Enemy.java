@@ -10,9 +10,13 @@ import nl.rug.oop.rpg.NPC.NPC;
  */
 public class Enemy extends NPC implements Attackable {
 
+    /** Probability (0..1) that this enemy's attack misses. */
     private double missChance = 0.1;
+    /** Probability (0..1) of landing a critical hit. */
     private double criticalChance = 0.1;
+    /** Multiplier applied to damage on a critical hit. */
     private double criticalMultiplier = 1.5;
+    /** RNG used to roll crit / miss for attacks. */
     private final Random RANDOM = new Random();
 
     /**
@@ -48,6 +52,16 @@ public class Enemy extends NPC implements Attackable {
         System.out.println(this.getDescription());
     }
 
+    /**
+     * Rolls a single attack: checks for miss, computes a randomized damage value within
+     * the given variance, applies the difficulty multiplier, and applies a crit on a successful crit roll.
+     *
+     * @param criticalChance probability (0..1) of a critical hit
+     * @param missChance     probability (0..1) of missing entirely
+     * @param variance       fractional damage spread (e.g. 0.1 = ±10%)
+     * @param mult           damage multiplier for this attack type
+     * @return the resulting attack outcome
+     */
     private AttackResult calculateAttack(double criticalChance, double missChance, double variance, float mult) {
 
         if (RANDOM.nextDouble() < missChance) {
@@ -66,6 +80,11 @@ public class Enemy extends NPC implements Attackable {
         }
     }
 
+    /**
+     * Prints a human-readable message for this enemy's attack result.
+     *
+     * @param r the attack outcome to describe
+     */
     private void printAttackResult(AttackResult r) {
         if (r.isMissed()) {
             System.out.println("missed!");
@@ -77,9 +96,9 @@ public class Enemy extends NPC implements Attackable {
     }
 
     /**
-     * Attacks the given target, dealing damage scaled by the current difficulty
-     * multiplier.
+     * Attacks the given target, dealing damage scaled by the current difficulty multiplier.
      *
+     * @param target the attackable entity to deal damage to
      */
     public void attack(Attackable target) {
         AttackResult r = calculateAttack(criticalChance, missChance, 0.1, 1.0f);

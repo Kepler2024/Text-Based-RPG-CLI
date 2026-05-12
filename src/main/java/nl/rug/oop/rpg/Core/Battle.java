@@ -23,8 +23,11 @@ public class Battle {
      * The scanner for reading user input.
      */
     private final Scanner scanner;
+    /** True once the player has successfully fled this battle; ends the combat loop. */
     private boolean fleeing = false;
+    /** True if the player's input this turn counted as an action (so the enemy gets to attack). */
     private boolean acted = false;
+    /** RNG shared by all battles, used for the run-away roll. */
     private static Random random = new Random();
 
     /**
@@ -75,7 +78,7 @@ public class Battle {
         if (!player.isAlive()) {
             System.out.println("You have been defeated by " + enemy.getName() + "!");
             // player.heal(player.getMaxHealth());
-            System.exit(0);
+            return;
         }
 
     }
@@ -108,21 +111,25 @@ public class Battle {
         }
     }
 
+    /** Performs a light attack against the enemy and marks the turn as acted. */
     private void handleLightAttack() {
         player.attackLight(enemy);
         acted = true;
     }
 
+    /** Performs a heavy attack against the enemy and marks the turn as acted. */
     private void handleHeavyAttack() {
         player.attackHeavy(enemy);
         acted = true;
     }
 
+    /** Enters defend stance: heals a bit and halves the next incoming hit. */
     private void handleDefend() {
         player.defend();
         acted = true;
     }
 
+    /** Prompts the player to use an item; only counts as a turn if an item was actually used. */
     private void handleUseItem() {
         if (InventoryUI.handleItems(player, scanner)) {
             acted = true;
@@ -131,6 +138,7 @@ public class Battle {
         }
     }
 
+    /** Rolls a 50% flee chance. Success ends the battle; failure still costs the turn. */
     private void handleRunAway() {
         if (random.nextDouble() < 0.5) {
             System.out.println("You successfully fled from the battle!");
