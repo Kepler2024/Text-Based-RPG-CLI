@@ -79,5 +79,4 @@ public class Enemy extends NPC implements Attackable {
         Battle battle = new Battle(player, this);
         battle.start();
     }
-
 }

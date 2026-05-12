@@ -12,49 +12,16 @@ import java.io.Serializable;
 /**
  * Represents a non-player character that lives in a room.
  */
+@Getter
+@Setter
 public class NPC implements Inspectable, Interactable, Serializable {
 
     private static final long serialVersionUID = 42L;
 
-    /**
-     * -- GETTER --
-     * Returns the name of the NPC.
-     *
-     * @return the NPC's name
-     */
-    @Getter
     protected final String name;
-    /**
-     * -- GETTER --
-     * Returns the description of the NPC.
-     *
-     * @return the NPC's description
-     */
-    @Getter
     private final String description;
-    /**
-     * -- GETTER --
-     * Returns the damage value of the NPC.
-     *
-     * @return the NPC's damage
-     */
-    @Getter
     protected int damage;
-    /**
-     * -- GETTER --
-     * Returns the current health of the NPC.
-     *
-     * @return the NPC's current health
-     */
-    @Getter
     protected int health;
-    /**
-     * -- SETTER --
-     * Sets the quest this NPC will grant to the player on interaction.
-     *
-     * @param quest the quest to assign to this NPC
-     */
-    @Setter
     private Quest quest;
 
     /**
