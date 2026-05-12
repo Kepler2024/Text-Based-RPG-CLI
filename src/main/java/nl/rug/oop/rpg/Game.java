@@ -5,7 +5,6 @@ import nl.rug.oop.rpg.Core.PlayerClasses.Assassin;
 import nl.rug.oop.rpg.Core.PlayerClasses.Knight;
 import nl.rug.oop.rpg.Core.PlayerClasses.Tank;
 import nl.rug.oop.rpg.Door.Door;
-import nl.rug.oop.rpg.Item.Item;
 import nl.rug.oop.rpg.NPC.Enemy.Enemy;
 import nl.rug.oop.rpg.NPC.NPC;
 import nl.rug.oop.rpg.Quest.DefeatQuest;
@@ -298,36 +297,7 @@ public class Game {
      * Handles inventory interaction.
      */
     private void handleItems() {
-        ArrayList<Item> items = player.getInventory();
-
-        if (items.isEmpty()) {
-            System.out.println("Your inventory is empty");
-            return;
-        }
-
-        System.out.println("Inventory:");
-        for (int i = 0; i < items.size(); i++) {
-            System.out.println(" (" + i + ") " + items.get(i).getName());
-            System.out.print("     ");
-            items.get(i).inspect();
-        }
-
-        System.out.println("Select item to use (-1 to skip):");
-        int choice = scanner.nextInt();
-        scanner.nextLine();
-
-        if (choice == -1) {
-            return;
-        }
-
-        if (choice >= 0 && choice < items.size()) {
-            Item selected = items.get(choice);
-            System.out.println("You used: " + selected.getName());
-            selected.use(player);
-            items.remove(choice);
-        } else {
-            System.out.println("Invalid choice");
-        }
+        InventoryUI.handleItems(player, scanner);
     }
 
     /**
@@ -455,7 +425,8 @@ public class Game {
     }
 
     /**
-     * Checks if all enemies in the current room are defeated and spawns a chest if so.
+     * Checks if all enemies in the current room are defeated and spawns a chest if
+     * so.
      */
     private void checkForChest() {
         Room currentRoom = player.getCurrentRoom();
