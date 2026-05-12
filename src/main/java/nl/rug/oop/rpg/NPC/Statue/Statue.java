@@ -31,6 +31,7 @@ public abstract class Statue extends NPC {
      *
      * @param player the player interacting with the statue
      */
+    @Override
     public void interact(Player player) {
         System.out.println("You touched the statue and felt a mysterious force.");
         applyEffect(player);

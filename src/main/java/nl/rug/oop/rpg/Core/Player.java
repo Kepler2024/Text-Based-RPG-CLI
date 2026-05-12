@@ -76,7 +76,7 @@ public class Player implements Attackable, Serializable {
      * The items the player is carrying.
      */
     @Getter
-    private ArrayList<Item> inventory = new ArrayList<>();
+    private ArrayList<Item> inventory = new ArrayList<Item>();
     /**
      * Whether the player has an active shield blocking the next hit.
      */
@@ -235,5 +235,34 @@ public class Player implements Attackable, Serializable {
     public void addQuest(Quest quest) {
         quests.add(quest);
         System.out.println("New quest added: " + quest.getName());
+    }
+
+    /**
+     * Returns the class name of the player.
+     *
+     * @return the player's class name
+     */
+    public String getClassName() {
+        return "Player";
+    }
+
+    /**
+     * Returns a description of the player's class.
+     *
+     * @return the player's class description
+     */
+    public String getClassDescription() {
+        return "Standard Player";
+    }
+
+    /**
+     * Swaps the player's weapon, changing their damage value.
+     *
+     * @param newDamage the new damage value
+     */
+    public void swapWeapon(int newDamage) {
+        System.out.println("You swap your weapon! Damage increased from " +
+                damage + " to " + newDamage);
+        this.damage = newDamage;
     }
 }

@@ -2,7 +2,7 @@ package nl.rug.oop.rpg.Core;
 
 import nl.rug.oop.rpg.Item.ElixirItem;
 import nl.rug.oop.rpg.Item.Item;
-import nl.rug.oop.rpg.NPC.Enemy;
+import nl.rug.oop.rpg.NPC.Enemy.Enemy;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -65,16 +65,16 @@ public class Battle {
 
             System.out.println("You have defeated " + enemy.getName() + "!");
 
-            // Replenish player's health after victory!
             player.heal(player.getMaxHealth());
 
-            // Reward the player with an elixir for defeating the enemy!
             player.addItem(new ElixirItem());
 
         }
 
         if (!player.isAlive()) {
             System.out.println("You have been defeated by " + enemy.getName() + "!");
+            // player.heal(player.getMaxHealth());
+            System.exit(0);
         }
 
     }

@@ -1,9 +1,10 @@
-package nl.rug.oop.rpg.NPC;
+package nl.rug.oop.rpg.NPC.Enemy;
 
 import nl.rug.oop.rpg.Core.Battle;
 import nl.rug.oop.rpg.Core.Player;
 import nl.rug.oop.rpg.Core.Settings;
 import nl.rug.oop.rpg.Interface.Attackable;
+import nl.rug.oop.rpg.NPC.NPC;
 
 /**
  * Represents a hostile NPC the player can fight.
@@ -46,7 +47,6 @@ public class Enemy extends NPC implements Attackable {
     /**
      * Attacks the given target, dealing damage scaled by the difficulty multiplier.
      *
-     * @param target the attackable entity to deal damage to
      */
     @Override
     public void attack(Attackable target) {

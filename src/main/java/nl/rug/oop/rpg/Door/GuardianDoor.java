@@ -2,8 +2,7 @@ package nl.rug.oop.rpg.Door;
 
 import nl.rug.oop.rpg.Core.Player;
 import nl.rug.oop.rpg.Core.Room;
-import nl.rug.oop.rpg.NPC.Enemy;
-
+import nl.rug.oop.rpg.NPC.Enemy.Enemy;
 /**
  * A door that is guarded by enemies.
  */
@@ -30,7 +29,7 @@ public class GuardianDoor extends Door {
         Room currentRoom = player.getCurrentRoom();
 
         // Check if player has defeated all enemies in the current room
-        boolean hasEnemies = currentRoom.getNPCs().stream().anyMatch(npc -> npc instanceof Enemy);
+        boolean hasEnemies = currentRoom.getNpcs().stream().anyMatch(npc -> npc instanceof Enemy);
 
         if (hasEnemies) {
             System.out.println("The door is blocked! You must defeat all enemies first.");

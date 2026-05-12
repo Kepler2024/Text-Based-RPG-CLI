@@ -74,5 +74,10 @@ public class Door implements Inspectable, Interactable, Serializable {
     @Override
     public void interact(Player player) {
         player.setCurrentRoom(destination);
+
+        System.out.println("\nYou go through the door!");
+        destination.inspect();
+        System.err.println("");
+
     }
 }

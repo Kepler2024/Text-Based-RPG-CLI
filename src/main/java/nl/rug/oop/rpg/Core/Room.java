@@ -1,7 +1,9 @@
 package nl.rug.oop.rpg.Core;
 
+import lombok.Getter;
 import nl.rug.oop.rpg.Door.Door;
 import nl.rug.oop.rpg.Interface.Inspectable;
+import nl.rug.oop.rpg.NPC.Enemy.Enemy;
 import nl.rug.oop.rpg.NPC.NPC;
 
 import java.io.Serializable;
@@ -30,7 +32,19 @@ public class Room implements Inspectable, Serializable {
     /**
      * The list of NPCs currently present in this room.
      */
-    private ArrayList<NPC> npcs;
+    @Getter
+    private ArrayList<NPC> npcs = new ArrayList<NPC>();
+
+    /**
+     * The chest in this room (if any).
+     */
+    @Getter
+    private Chest chest = null;
+
+    /**
+     * Whether the chest has appeared in this room.
+     */
+    private boolean chestAppeared = false;
 
     /**
      * Constructs a new Room.
@@ -73,15 +87,6 @@ public class Room implements Inspectable, Serializable {
     }
 
     /**
-     * Returns the list of NPCs.
-     *
-     * @return list of NPCs
-     */
-    public ArrayList<NPC> getNPCs() {
-        return npcs;
-    }
-
-    /**
      * Adds a door to the room.
      *
      * @param door door to add
@@ -114,7 +119,66 @@ public class Room implements Inspectable, Serializable {
     @Override
     public void inspect() {
         System.out.println(
-                "You see: " + description + " The room has " + doors.size() + " doors."
+                "\nYou see: " + description
         );
+        System.out.println("The room has " + doors.size() + " doors.");
+    }
+
+    /**
+     * Sets the chest for this room.
+     *
+     * @param chest the chest to add to this room
+     */
+    public void setChest(Chest chest) {
+        this.chest = chest;
+    }
+
+    /**
+     * Returns the list of enemies in this room.
+     *
+     * @return list of enemies
+     */
+    public ArrayList<Enemy> getEnemies() {
+        ArrayList<Enemy> enemies = new ArrayList<>();
+        for (NPC npc : npcs) {
+            if (npc instanceof Enemy enemy) {
+                enemies.add(enemy);
+            }
+        }
+        return enemies;
+    }
+
+    /**
+     * Checks if all enemies in this room have been defeated.
+     *
+     * @return true if all enemies are defeated, false otherwise
+     */
+    public boolean areAllEnemiesDefeated() {
+        ArrayList<Enemy> enemies = getEnemies();
+        for (Enemy enemy : enemies) {
+            if (enemy.getHealth() > 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Makes a chest appear in this room and notifies the player.
+     */
+    public void spawnChest() {
+        if (!chestAppeared && chest != null) {
+            chestAppeared = true;
+            System.out.println("\nA treasure chest has appeared! Use 'Look around' to interact with it.");
+        }
+    }
+
+    /**
+     * Returns whether the chest has appeared.
+     *
+     * @return true if chest appeared, false otherwise
+     */
+    public boolean hasChestAppeared() {
+        return chestAppeared;
     }
 }
