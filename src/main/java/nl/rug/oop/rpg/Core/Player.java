@@ -6,6 +6,7 @@ import nl.rug.oop.rpg.Interface.Attackable;
 import nl.rug.oop.rpg.Item.Item;
 import nl.rug.oop.rpg.Item.ShieldItem;
 import nl.rug.oop.rpg.Quest.Quest;
+import java.util.Random;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -25,12 +26,19 @@ public class Player implements Attackable, Serializable {
     private int health;
     private ArrayList<Item> inventory = new ArrayList<>();
 
+    private boolean defending = false;
+
     /**
      * Whether the player has an active shield blocking the next hit.
      */
     private boolean shieldActive = false;
 
     private ArrayList<Quest> quests = new ArrayList<>();
+    private final Random RANDOM = new Random();
+    private double criticalChance = 0.1;
+    private double criticalMultiplier = 1.5;
+    private double missChanceLight = 0.05;
+    private double missChanceHeavy = 0.25;
 
     /**
      * Constructs a new Player with the given name, health, and damage.
@@ -114,18 +122,62 @@ public class Player implements Attackable, Serializable {
         System.out.println("You gained " + amount + " health!");
     }
 
+    private AttackResult calculateAttack(double criticalChance, double missChance, double variance, float mult) {
+        double roll = RANDOM.nextDouble();
+
+        if (roll < missChance) {
+            return new AttackResult(0, true, false);
+        }
+        double baseDamage = damage * mult * Settings.getInstance().getDifficultyMultiplier();
+        double lowerBound = baseDamage * (1 - variance);
+        double upperBound = baseDamage * (1 + variance);
+        int finalDamage = (int) (lowerBound + (upperBound - lowerBound) * RANDOM.nextDouble());
+
+        if (roll < criticalChance) {
+            finalDamage = (int) (finalDamage * this.criticalMultiplier);
+            return new AttackResult(finalDamage, false, true);
+        } else {
+            return new AttackResult(finalDamage, false, false);
+        }
+    }
+
+    private void printAttackResult(AttackResult r) {
+        if (r.isMissed()) {
+            System.out.println("missed!");
+        } else if (r.isCritical()) {
+            System.out.println("CRIT! You dealt " + r.getDamage() + " damage.");
+        } else {
+            System.out.println("You dealt " + r.getDamage() + " damage.");
+        }
+    }
+
     /**
      * Attacks the given target, dealing damage scaled by the current difficulty
      * multiplier.
      *
      * @param target the attackable entity to deal damage to
      */
-    @Override
-    public void attack(Attackable target) {
-        // Will include other multipliers in the future
-        int finalDamage = (int) (damage);
-        System.out.println("You dealt " + finalDamage + " damage.");
-        target.takeDamage(finalDamage);
+    public void attackLight(Attackable target) {
+        AttackResult r = calculateAttack(criticalChance, missChanceLight, 0.1, 0.7f);
+        printAttackResult(r);
+        if (!r.isMissed()) {
+            target.takeDamage(r.getDamage());
+        }
+    }
+
+    /**
+     * Attacks the given target Heavily, dealing damage scaled by the current
+     * difficulty
+     * multiplier.
+     *
+     * @param target the attackable entity to deal damage to
+     */
+    public void attackHeavy(Attackable target) {
+        AttackResult r = calculateAttack(criticalChance, missChanceHeavy, 0.2, 1.5f);
+        printAttackResult(r);
+        if (!r.isMissed()) {
+            target.takeDamage(r.getDamage());
+        }
     }
 
     /**
