@@ -13,80 +13,23 @@ import java.util.ArrayList;
 /**
  * Represents the player character controlled by the user.
  */
+@Getter
+@Setter
 public class Player implements Attackable, Serializable {
     private static final long serialVersionUID = 42L;
-    /**
-     * The display name of the player.
-     * -- GETTER --
-     * Returns the name of the player.
-     *
-     */
-    @Getter
+
     private final String name;
-    /**
-     * The base damage the player deals per attack.
-     * -- SETTER --
-     * Sets the player's damage value.
-     *
-     * @param damage the new damage value
-     */
-    @Setter
     private int damage;
-    /**
-     * The maximum health of the player.
-     * -- GETTER --
-     * Returns the maximum health of the player.
-     * <p>
-     * -- GETTER --
-     * Returns the maximum health of the player.
-     * <p>
-     * <p>
-     * -- SETTER --
-     * Sets the player's maximum health.
-     *
-     * @param maxHealth the new maximum health value
-     * @return the player's maximum health
-     */
-    @Setter
-    @Getter
     private int maxHealth;
-    /**
-     * The room the player is currently in.
-     * -- SETTER --
-     * Sets the room the player is currently in.
-     * <p>
-     * <p>
-     * -- GETTER --
-     * Returns the room the player is currently in.
-     *
-     */
-    @Getter
-    @Setter
     private Room currentRoom;
-    /**
-     * The current health of the player.
-     * -- SETTER --
-     * Sets the player's current health.
-     *
-     * @param health the new health value
-     */
-    @Setter
     private int health;
-    /**
-     * The items the player is carrying.
-     */
-    @Getter
     private ArrayList<Item> inventory = new ArrayList<>();
+
     /**
      * Whether the player has an active shield blocking the next hit.
      */
     private boolean shieldActive = false;
 
-    /**
-     * -- GETTER --
-     * Returns the quests the player need to complete.
-     */
-    @Getter
     private ArrayList<Quest> quests = new ArrayList<>();
 
     /**
@@ -101,26 +44,6 @@ public class Player implements Attackable, Serializable {
         this.health = health;
         this.maxHealth = health;
         this.damage = damage;
-    }
-
-    /**
-     * Returns the current health of the player.
-     *
-     * @return the player's current health
-     */
-    @Override
-    public int getHealth() {
-        return health;
-    }
-
-    /**
-     * Returns the damage value of the player.
-     *
-     * @return the player's damage
-     */
-    @Override
-    public int getDamage() {
-        return damage;
     }
 
     /**
