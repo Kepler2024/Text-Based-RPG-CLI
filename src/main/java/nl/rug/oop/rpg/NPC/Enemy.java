@@ -10,6 +10,8 @@ import nl.rug.oop.rpg.Interface.Attackable;
  */
 public class Enemy extends NPC implements Attackable {
 
+    private double missChance = 0.1; // 10% chance to miss
+
     /**
      * Constructs a new Enemy with the given name, description, health, and damage.
      *
@@ -48,7 +50,6 @@ public class Enemy extends NPC implements Attackable {
      *
      * @param target the attackable entity to deal damage to
      */
-    @Override
     public void attack(Attackable target) {
         float totalMultiplier = Settings.getInstance().getDifficultyMultiplier();
 
