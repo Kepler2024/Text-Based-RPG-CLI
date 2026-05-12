@@ -1,11 +1,11 @@
 package nl.rug.oop.rpg.Door;
 
-import java.io.Serializable;
-
 import nl.rug.oop.rpg.Core.Player;
 import nl.rug.oop.rpg.Core.Room;
 import nl.rug.oop.rpg.Interface.Inspectable;
 import nl.rug.oop.rpg.Interface.Interactable;
+
+import java.io.Serializable;
 
 /**
  * Represents a door connecting one room to another.

@@ -1,10 +1,10 @@
 package nl.rug.oop.rpg.NPC.Enemy;
 
-import java.util.Random;
-import java.util.Scanner;
-
 import nl.rug.oop.rpg.Core.Settings;
 import nl.rug.oop.rpg.Interface.Attackable;
+
+import java.util.Random;
+import java.util.Scanner;
 
 /**
  * Special enemy for the Big Bad Wolf with a hide mechanic.
@@ -30,7 +30,7 @@ public class WolfEnemy extends Enemy {
 
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
-        
+
         playerChoice = getPlayerHidingChoice(scanner, random);
         wolfChoice = random.nextInt(3) + 1;
 

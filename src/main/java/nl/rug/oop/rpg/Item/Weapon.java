@@ -14,9 +14,9 @@ public class Weapon extends Item {
     /**
      * Constructs a new Weapon with the given name, description, and damage.
      *
-     * @param name          the name of the weapon
-     * @param description   a description of the weapon
-     * @param weaponDamage  the damage this weapon deals
+     * @param name         the name of the weapon
+     * @param description  a description of the weapon
+     * @param weaponDamage the damage this weapon deals
      */
     public Weapon(String name, String description, int weaponDamage) {
         super(name, description);
