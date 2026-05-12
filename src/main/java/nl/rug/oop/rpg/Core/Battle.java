@@ -68,8 +68,6 @@ public class Battle {
 
             System.out.println("You have defeated " + enemy.getName() + "!");
 
-            player.heal(player.getMaxHealth());
-
             player.addItem(new ElixirItem());
 
         }
