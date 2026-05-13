@@ -159,5 +159,7 @@ Which design do you believe is more appropriate in the given context? Justify yo
 ---
 
 Answer:
+The second design is more appropriate.
+The three items have very different properties and behaviors, which requires different fields and methods. And if we put all of these fields and methods in one class, it would be very messy and hard to maintain. However if we use a class hierarchy, we can keep the common properties and methods in the abstract class Item, and the specific properties and methods in the subclasses, which makes the code more organized and easier to maintain.
 
 ---
