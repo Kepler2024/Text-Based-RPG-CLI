@@ -7,3 +7,4 @@ Answer: You can list files in a directory in Java and filter them by extension u
 ## Usage of AI inline completions
 
 - @arthantyo
+- @Kepler2024
