@@ -95,6 +95,28 @@ Answer in at least 150 words and explain with an example if you can.
 
 Answer:
 
+#### WHY
+
+The reason is that I did not specify a serialVersionUID in the Room class. Specifically, when I added a new field difficulty, the serialVersionUID of the Room class, which is auto generated, changed. Then if you try to load an old saved file which contains the old serialVersionUID, the two UID wont match, which causes the program crashing.
+
+#### HOW TO PREVENT
+
+To prevent this kind of crash, I can specify a serialVersionUID in the Room class, like this:
+
+```java
+public class Room implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private String description;
+    private int difficulty;
+    ....
+```
+
+By specifying a serialVersionUID, we can ensure that the serialVersionUID of the Room class remains the same even if we add new fields.
+
+#### CONCLUSION
+
+In conclusion, when we change our classes in the future, we should always specify a serialVersionUID to prevent this kind of crash. This way, we can ensure that our saved files can still be loaded even if we change our classes.
+
 ---
 
 # Question 5
