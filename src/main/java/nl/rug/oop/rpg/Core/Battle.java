@@ -23,9 +23,14 @@ public class Battle {
      * The scanner for reading user input.
      */
     private final Scanner scanner;
-    /** True once the player has successfully fled this battle; ends the combat loop. */
+    /**
+     * True once the player has successfully fled this battle; ends the combat loop.
+     */
     private boolean fleeing = false;
-    /** True if the player's input this turn counted as an action (so the enemy gets to attack). */
+    /**
+     * True if the player's input this turn counted as an action (so the enemy gets
+     * to attack).
+     */
     private boolean acted = false;
     /** RNG shared by all battles, used for the run-away roll. */
     private static Random random = new Random();
@@ -49,7 +54,7 @@ public class Battle {
         System.out.println("You encounter an enemy!");
         System.out.println(enemy.getName() + ": " + enemy.getHealth() + " HP, " + enemy.getDamage() + " DMG");
 
-        while (enemy.isAlive() && player.isAlive()) {
+        while (enemy.isAlive() && player.isAlive() && !fleeing) {
             printCombatMenu();
             acted = false;
 
@@ -129,7 +134,10 @@ public class Battle {
         acted = true;
     }
 
-    /** Prompts the player to use an item; only counts as a turn if an item was actually used. */
+    /**
+     * Prompts the player to use an item; only counts as a turn if an item was
+     * actually used.
+     */
     private void handleUseItem() {
         if (InventoryUI.handleItems(player, scanner)) {
             acted = true;
@@ -138,7 +146,10 @@ public class Battle {
         }
     }
 
-    /** Rolls a 50% flee chance. Success ends the battle; failure still costs the turn. */
+    /**
+     * Rolls a 50% flee chance. Success ends the battle; failure still costs the
+     * turn.
+     */
     private void handleRunAway() {
         if (random.nextDouble() < 0.5) {
             System.out.println("You successfully fled from the battle!");
