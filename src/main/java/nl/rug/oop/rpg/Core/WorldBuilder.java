@@ -14,7 +14,9 @@ import nl.rug.oop.rpg.NPC.Enemy.LavaEnemy;
 import nl.rug.oop.rpg.NPC.Enemy.LordEnemy;
 import nl.rug.oop.rpg.NPC.Enemy.WolfEnemy;
 import nl.rug.oop.rpg.NPC.FallenKnight;
+import nl.rug.oop.rpg.NPC.Healer;
 import nl.rug.oop.rpg.NPC.NPC;
+import nl.rug.oop.rpg.NPC.Ranger;
 import nl.rug.oop.rpg.NPC.Statue.RedStatue;
 import nl.rug.oop.rpg.NPC.Statue.WhiteStatue;
 import nl.rug.oop.rpg.Quest.DefeatQuest;
@@ -40,7 +42,7 @@ public class WorldBuilder {
      */
     public Room build() {
         Enemy[] enemies = createEnemies();
-        NPC[] npcs = createNPCs();
+        NPC[] npcs = createNPCs(enemies);
         Room[] rooms = createRooms(enemies, npcs);
         addChests(rooms);
         connectRooms(rooms);
@@ -86,9 +88,10 @@ public class WorldBuilder {
     /**
      * Creates all NPC entities for the game.
      *
+     * @param enemies the enemy to be assigned fot the quest
      * @return array of NPCs
      */
-    private NPC[] createNPCs() {
+    private NPC[] createNPCs(Enemy[] enemies) {
         FallenKnight fallenKnight = new FallenKnight("Fallen Knight",
                 "A wounded knight lying on the ground. He offers you his broken shield.",
                 100, 0
@@ -97,7 +100,10 @@ public class WorldBuilder {
                 "A mysterious red totem radiating ancient power. Touching it boosts your strength!",
                 0, 0
         );
-        return new NPC[]{fallenKnight, redTotem};
+        NPC healer =  new Healer();
+        NPC ranger = new Ranger(enemies[4]);
+
+        return new NPC[]{fallenKnight, redTotem, healer, ranger};
     }
 
     /**
@@ -191,7 +197,7 @@ public class WorldBuilder {
         return new Room(
                 "You encounter a fallen knight on the ground your way. Talk to him.",
                 new ArrayList<>(),
-                new ArrayList<>(List.of(npcs[0]))
+                new ArrayList<>(List.of(npcs[0],npcs[2],npcs[3]))
         );
     }
 
@@ -328,21 +334,21 @@ public class WorldBuilder {
 
             switch (roll) {
                 case 0 -> {
-                    
+
                     statue = new RedStatue(
-                        "Red Statue",
-                        "A glowing red statue filled with mighty power.",
-                        0,
-                        0
+                            "Red Statue",
+                            "A glowing red statue filled with mighty power.",
+                            0,
+                            0
                     );
                 }
 
                 case 1 -> {
                     statue = new WhiteStatue(
-                        "White Statue",
-                        "A peaceful white statue radiating healing energy.",
-                        0,
-                        0
+                            "White Statue",
+                            "A peaceful white statue radiating healing energy.",
+                            0,
+                            0
                     );
                 }
 

@@ -5,9 +5,7 @@ import nl.rug.oop.rpg.Core.PlayerClasses.Assassin;
 import nl.rug.oop.rpg.Core.PlayerClasses.Knight;
 import nl.rug.oop.rpg.Core.PlayerClasses.Tank;
 import nl.rug.oop.rpg.Door.Door;
-import nl.rug.oop.rpg.NPC.Enemy.Enemy;
 import nl.rug.oop.rpg.NPC.NPC;
-import nl.rug.oop.rpg.Quest.DefeatQuest;
 import nl.rug.oop.rpg.Quest.Quest;
 
 import java.util.ArrayList;
@@ -99,7 +97,6 @@ public class Game {
         WorldBuilder builder = new WorldBuilder();
         Room startingRoom = builder.build();
         player.setCurrentRoom(startingRoom);
-        offerQuestsForCurrentRoom();
     }
 
     /**
@@ -181,7 +178,6 @@ public class Game {
     private void handleLookAround() {
         player.getCurrentRoom().inspect();
 
-        offerQuestsForCurrentRoom();
         Chest chest = player.getCurrentRoom().getChest();
 
         if (player.getCurrentRoom().hasChestAppeared() && chest != null) {
@@ -231,7 +227,6 @@ public class Game {
             Door selectedDoor = doors.get(doorInput);
             selectedDoor.interact(player);
 
-            offerQuestsForCurrentRoom();
         } else {
             System.out.println("Option does not exist.");
         }
@@ -298,39 +293,6 @@ public class Game {
      */
     private void handleItems() {
         InventoryUI.handleItems(player, scanner);
-    }
-
-    /**
-     * Offers quests for enemies in the current room.
-     * Only adds quests for enemies that don't already have an active quest.
-     */
-    private void offerQuestsForCurrentRoom() {
-        ArrayList<Enemy> roomEnemies = player.getCurrentRoom().getEnemies();
-
-        for (Enemy enemy : roomEnemies) {
-            if (hasQuestForEnemy(enemy)) {
-                continue;
-            }
-            DefeatQuest newQuest = new DefeatQuest(enemy);
-            player.addQuest(newQuest);
-        }
-    }
-
-    /**
-     * Checks if the player already has a quest to defeat the given enemy.
-     *
-     * @param enemy the enemy to check
-     * @return true if a quest for this enemy exists, false otherwise
-     */
-    private boolean hasQuestForEnemy(Enemy enemy) {
-        for (Quest quest : player.getQuests()) {
-            if (quest instanceof DefeatQuest defeatQuest) {
-                if (defeatQuest.getTargetEnemy() == enemy) {
-                    return true;
-                }
-            }
-        }
-        return false;
     }
 
     /**
