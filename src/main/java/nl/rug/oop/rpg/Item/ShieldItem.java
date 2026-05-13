@@ -21,6 +21,5 @@ public class ShieldItem extends Item {
     @Override
     public void use(Player player) {
         player.activateShield();
-        System.out.println("Shield activated");
     }
 }

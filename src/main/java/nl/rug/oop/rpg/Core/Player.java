@@ -4,8 +4,8 @@ import lombok.Getter;
 import lombok.Setter;
 import nl.rug.oop.rpg.Interface.Attackable;
 import nl.rug.oop.rpg.Item.Item;
-import nl.rug.oop.rpg.Item.ShieldItem;
 import nl.rug.oop.rpg.Quest.Quest;
+import java.util.Random;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -13,65 +13,25 @@ import java.util.ArrayList;
 /**
  * Represents the player character controlled by the user.
  */
+@Getter
+@Setter
 public class Player implements Attackable, Serializable {
     private static final long serialVersionUID = 42L;
-    /**
-     * The display name of the player.
-     * -- GETTER --
-     * Returns the name of the player.
-     *
-     */
-    @Getter
+
+    /** The display name of the player. */
     private final String name;
-    /**
-     * The base damage the player deals per attack.
-     * -- SETTER --
-     * Sets the player's damage value.
-     *
-     * @param damage the new damage value
-     */
-    @Setter
+    /** Base damage the player deals per attack (modified by equipped weapon). */
     private int damage;
-    /**
-     * The maximum health of the player.
-     * -- GETTER --
-     * Returns the maximum health of the player.
-     * <p>
-     * -- GETTER --
-     * Returns the maximum health of the player.
-     * <p>
-     * <p>
-     * -- SETTER --
-     * Sets the player's maximum health.
-     *
-     * @param maxHealth the new maximum health value
-     * @return the player's maximum health
-     */
-    @Setter
-    @Getter
+    /** The maximum health of the player. */
     private int maxHealth;
-    /**
-     * The room the player is currently in.
-     * -- SETTER --
-     * Sets the room the player is currently in.
-     * <p>
-     * <p>
-     * -- GETTER --
-     * Returns the room the player is currently in.
-     *
-     */
-    @Getter
-    @Setter
+    /** The room the player is currently in. */
     private Room currentRoom;
-    /**
-     * The current health of the player.
-     * -- SETTER --
-     * Sets the player's current health.
-     *
-     * @param health the new health value
-     */
-    @Setter
+    /** Current health of the player; cannot drop below 0. */
     private int health;
+
+    /** True while the player is in defend stance (next hit is halved). */
+    private boolean defending = false;
+
     /**
      * The items the player is carrying.
      */
@@ -82,12 +42,18 @@ public class Player implements Attackable, Serializable {
      */
     private boolean shieldActive = false;
 
-    /**
-     * -- GETTER --
-     * Returns the quests the player need to complete.
-     */
-    @Getter
+    /** The quests the player still needs to complete. */
     private ArrayList<Quest> quests = new ArrayList<>();
+    /** RNG used to roll crit / miss for attacks. */
+    private final Random RANDOM = new Random();
+    /** Probability (0..1) of landing a critical hit on an attack. */
+    private double criticalChance = 0.1;
+    /** Multiplier applied to damage on a critical hit. */
+    private double criticalMultiplier = 1.5;
+    /** Probability (0..1) that a light attack misses. */
+    private double missChanceLight = 0.05;
+    /** Probability (0..1) that a heavy attack misses. */
+    private double missChanceHeavy = 0.25;
 
     /**
      * Constructs a new Player with the given name, health, and damage.
@@ -104,26 +70,6 @@ public class Player implements Attackable, Serializable {
     }
 
     /**
-     * Returns the current health of the player.
-     *
-     * @return the player's current health
-     */
-    @Override
-    public int getHealth() {
-        return health;
-    }
-
-    /**
-     * Returns the damage value of the player.
-     *
-     * @return the player's damage
-     */
-    @Override
-    public int getDamage() {
-        return damage;
-    }
-
-    /**
      * Reduces the player's health by the given damage amount.
      * If a shield is active, the attack is blocked instead and the shield is
      * deactivated.
@@ -137,6 +83,11 @@ public class Player implements Attackable, Serializable {
             System.out.println("Shield blocked the attack!");
             shieldActive = false;
             return;
+        }
+        if (defending) {
+            damage /= 2;
+            System.out.println("You defended against the attack, reducing damage to " + damage + "!");
+            defending = false;
         }
         health -= damage;
 
@@ -192,31 +143,75 @@ public class Player implements Attackable, Serializable {
     }
 
     /**
+     * Rolls a single attack: checks for miss, computes a randomized damage value within
+     * the given variance, and applies a crit multiplier on a successful crit roll.
+     *
+     * @param criticalChance probability (0..1) of a critical hit
+     * @param missChance     probability (0..1) of missing entirely
+     * @param variance       fractional damage spread (e.g. 0.1 = ±10%)
+     * @param mult           damage multiplier for this attack type (e.g. 0.7 light, 1.5 heavy)
+     * @return the resulting attack outcome
+     */
+    private AttackResult calculateAttack(double criticalChance, double missChance, double variance, float mult) {
+
+        if (RANDOM.nextDouble() < missChance) {
+            return new AttackResult(0, true, false);
+        }
+        double baseDamage = damage * mult;
+        double lowerBound = baseDamage * (1 - variance);
+        double upperBound = baseDamage * (1 + variance);
+        int finalDamage = (int) (lowerBound + (upperBound - lowerBound) * RANDOM.nextDouble());
+
+        if (RANDOM.nextDouble() < criticalChance) {
+            finalDamage = (int) (finalDamage * this.criticalMultiplier);
+            return new AttackResult(finalDamage, false, true);
+        } else {
+            return new AttackResult(finalDamage, false, false);
+        }
+    }
+
+    /**
+     * Prints a human-readable message for the given attack result.
+     *
+     * @param r the attack outcome to describe
+     */
+    private void printAttackResult(AttackResult r) {
+        if (r.isMissed()) {
+            System.out.println("missed!");
+        } else if (r.isCritical()) {
+            System.out.println("CRIT! You dealt " + r.getDamage() + " damage.");
+        } else {
+            System.out.println("You dealt " + r.getDamage() + " damage.");
+        }
+    }
+
+    /**
      * Attacks the given target, dealing damage scaled by the current difficulty
      * multiplier.
      *
      * @param target the attackable entity to deal damage to
      */
-    @Override
-    public void attack(Attackable target) {
-        // Will include other multipliers in the future
-        int finalDamage = (int) (damage);
-        System.out.println("You dealt " + finalDamage + " damage.");
-        target.takeDamage(finalDamage);
+    public void attackLight(Attackable target) {
+        AttackResult r = calculateAttack(criticalChance, missChanceLight, 0.1, 0.7f);
+        printAttackResult(r);
+        if (!r.isMissed()) {
+            target.takeDamage(r.getDamage());
+        }
     }
 
     /**
-     * Searches the player's inventory for a Shield item.
+     * Attacks the given target Heavily, dealing damage scaled by the current
+     * difficulty
+     * multiplier.
      *
-     * @return the ShieldItem if found, or null if the player has no shield
+     * @param target the attackable entity to deal damage to
      */
-    public Item getShield() {
-        for (Item item : inventory) {
-            if (item instanceof ShieldItem) {
-                return item;
-            }
+    public void attackHeavy(Attackable target) {
+        AttackResult r = calculateAttack(criticalChance, missChanceHeavy, 0.2, 1.5f);
+        printAttackResult(r);
+        if (!r.isMissed()) {
+            target.takeDamage(r.getDamage());
         }
-        return null;
     }
 
     /**
@@ -264,5 +259,15 @@ public class Player implements Attackable, Serializable {
         System.out.println("You swap your weapon! Damage increased from " +
                 damage + " to " + newDamage);
         this.damage = newDamage;
+    }
+
+    /**
+     * Enters defend stance: heals a small amount of health and halves the next incoming hit.
+     */
+    public void defend() {
+        this.defending = true;
+        System.out.println("You raised your guard and catch your breath...");
+        int healAmount = (int) (this.maxHealth * 0.1);
+        this.heal(healAmount);
     }
 }

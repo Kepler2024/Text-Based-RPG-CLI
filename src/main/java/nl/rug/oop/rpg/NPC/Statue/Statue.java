@@ -4,9 +4,13 @@ import nl.rug.oop.rpg.Core.Player;
 import nl.rug.oop.rpg.NPC.NPC;
 
 /**
- * Abstract base class for statues that bestow an effect on the player when interacted with.
+ * Abstract base class for statues that bestow an effect on the player when
+ * interacted with.
  */
 public abstract class Statue extends NPC {
+    /** True once this statue has been triggered; further interactions are ignored. */
+    protected boolean used = false;
+
     /**
      * Constructs a new Statue with the given name, description, health, and damage.
      *
@@ -33,7 +37,12 @@ public abstract class Statue extends NPC {
      */
     @Override
     public void interact(Player player) {
-        System.out.println("You touched the statue and felt a mysterious force.");
-        applyEffect(player);
+        if (used) {
+            System.out.println("You touched again, but nothing happened.");
+        } else {
+            System.out.println("You touched the statue and felt a mysterious force.");
+            applyEffect(player);
+            used = true;
+        }
     }
 }
