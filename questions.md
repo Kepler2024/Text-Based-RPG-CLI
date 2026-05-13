@@ -63,8 +63,16 @@ Please justify your answer in at least 250 words, and support your justification
 
 ---
 
-Answer:
+Answer: I disagree with this claim. An interface simply says that any class implementing it must provide certain methods.
+They are useful because they define what an object can do without saying hwo it must do it. 
+This allows different classes to be used in the same way, even if they are unrelated. For example, a room, door, npc and enemy are different kinds
+of objects, so it wouldn't be proper to force them all to inherit from the same class. But they can all be inspected or interacted using the interface.
+In our code, NPC implements both Inspectable and Interactable. Its inspect() method prints the NPC description, while its interact(Player player) method can give the player a quest.
+On the other hand, Room also implements Inspectable, but its inspect() method prints the room description and the number of doors. So both classes share the same method name,
+but each class provides behavior that makes sense for itself.
 
+This makes the code more flexible. For example, the game can call inspect() on any object that is Inspectable without needing to know whether it is a room, NPC, or door. 
+If we later add a new class, such as a Chest or QuestBoard, it can implement Interactable and fit into the same design. Therefore, interfaces are useful because they create a common contract between different classes while still allowing each class to have its own implementation.
 ---
 
 # Question 3
@@ -79,6 +87,12 @@ Explain the roles of this design pattern and how `FileOutputStream` and `ObjectO
 ---
 
 Answer:
+FileOutputStream and ObjectOutputStream are an example of the Decorator design pattern.
+
+The Decorator pattern means you can add extra features to an object by wrapping it inside another object. The original object still does its normal job, but the new “wrapper” gives it extra abilities.
+In this case, FileOutputStream is the basic stream that writes raw bytes to a file. ObjectOutputStream wraps around it and adds the ability to write whole Java objects by turning them into bytes (this process is called serialization).
+
+The big advantage is flexibility. Java can mix and match different stream classes depending on what you need. For example, one stream writes to a file, another adds buffering, and another adds object serialization. This way, Java doesn’t need to create a separate class for every possible combination, and the code stays reusable and easy to extend.
 
 ---
 
